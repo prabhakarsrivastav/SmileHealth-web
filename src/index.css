@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 13% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 13%;
+
+    --primary: 183 42% 30%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 183 28% 67%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 13% 13%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 262 83% 68%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 21 56% 66%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 220 13% 18%;
+    --sidebar-foreground: 220 14% 96%;
+    --sidebar-primary: 21 56% 66%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 13% 24%;
+    --sidebar-accent-foreground: 220 14% 96%;
+    --sidebar-border: 220 13% 24%;
+    --sidebar-ring: 21 56% 66%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    --orange: 29 90% 54%;
+    --orange-light: 29 90% 64%;
+
+    /* Premium gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(96 43% 37%) 0%, hsl(262 83% 58%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 14% 98%) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%);
+
+    /* Premium shadows */
+    --shadow-elegant: 0 10px 30px -10px hsl(21 56% 66% / 0.2);
+    --shadow-glow: 0 0 40px hsl(21 56% 66% / 0.15);
+    --shadow-card: 0 4px 20px -4px hsl(220 13% 13% / 0.1);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 220 13% 13%;
+    --foreground: 220 14% 96%;
+
+    --card: 220 13% 18%;
+    --card-foreground: 220 14% 96%;
+
+    --popover: 220 13% 18%;
+    --popover-foreground: 220 14% 96%;
+
+    --primary: 21 56% 66%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 21 56% 76%;
+
+    --secondary: 220 13% 24%;
+    --secondary-foreground: 220 14% 96%;
+
+    --muted: 220 13% 24%;
+    --muted-foreground: 220 9% 66%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 262 83% 68%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 24%;
+    --input: 220 13% 24%;
+    --ring: 21 56% 66%;
+
+    --sidebar-background: 220 13% 18%;
+    --sidebar-foreground: 220 14% 96%;
+    --sidebar-primary: 21 56% 66%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 13% 24%;
+    --sidebar-accent-foreground: 220 14% 96%;
+    --sidebar-border: 220 13% 24%;
+    --sidebar-ring: 21 56% 66%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    --orange: 29 90% 54%;
+    --orange-light: 29 90% 64%;
+
+    /* Premium gradients - dark mode */
+    --gradient-primary: linear-gradient(135deg, hsl(21 56% 66%) 0%, hsl(262 83% 58%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(220 13% 13%) 0%, hsl(220 13% 18%) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+
+    /* Premium shadows - dark mode */
+    --shadow-elegant: 0 10px 30px -10px hsl(0 0% 0% / 0.4);
+    --shadow-glow: 0 0 40px hsl(21 56% 66% / 0.25);
+    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
+  }
+}
+
+/* Button variants for site-wide appointment buttons */
+.btn-teal {
+  background-color: #F38821;
+  /* orange shade */
+  color: white;
+}
+
+.btn-rainbow {
+  position: relative;
+  background: white;
+  color: #0f172a;
+}
+
+.btn-rainbow>.rainbow-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  display: flex;
+}
+
+.btn-rainbow>.rainbow-bar>span {
+  flex: 1;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Raleway', sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-blue {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--blue-dark)) 100%);
+  }
+
+  .gradient-orange {
+    background: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(29 90% 54%) 100%);
+  }
+
+  .section-cream {
+    background-color: hsl(var(--cream));
+  }
+
+  .text-orange-accent {
+    color: hsl(var(--orange));
+  }
+
+  .bg-orange-accent {
+    background-color: hsl(var(--orange));
+  }
+
+  /* Orange minimalist: accent highlights and important section headings */
+  .orange-minimalist {
+    color: hsl(var(--orange));
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .glass-panel {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta name="author" content="Smile Health Dental" />
+  <meta property="og:type" content="website" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@SmileHealthDental" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background-color: #ffffff;
+      overflow: hidden;
+      /* Lock scroll during load */
+    }
+
+    /* ROOT - The Site */
+    #root {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      width: 100%;
+      background-color: #ffffff;
+    }
+
+    /* LOADER LAYERS */
+    #loader-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #curtain-hole {
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      box-shadow: 0 0 0 250vmax #f8fafc;
+      will-change: width, height;
+      /* Slowed down to 2.5s */
+      transition: width 2.5s cubic-bezier(0.77, 0, 0.175, 1), height 2.5s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    #curtain-hole.expand {
+      width: 300vmax;
+      height: 300vmax;
+    }
+
+    /* Layer 2: Content */
+    #loader-content {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      transition: opacity 0.8s ease;
+    }
+
+    #loader-content.fade {
+      opacity: 0;
+    }
+
+    /* Logo & Spinner Styles */
+    .logo-container {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-logo {
+      width: 110px;
+      height: auto;
+      position: relative;
+      z-index: 2;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .spinner {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(95, 193, 215, 0.15);
+      border-top-color: #5FC1D7;
+      animation: spin 1s linear infinite;
+    }
+
+    .spinner::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 2px solid rgba(76, 175, 80, 0.1);
+      border-right-color: #4CAF50;
+      animation: spin 1.5s linear infinite reverse;
+    }
+
+    .glow-ring {
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(95, 193, 215, 0.1) 0%, transparent 70%);
+      animation: glow 2s ease-in-out infinite;
+    }
+
+    .loading-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .loading-dots span {
+      width: 10px;
+      height: 10px;
+      background: linear-gradient(135deg, #5FC1D7, #4CAF50);
+      border-radius: 50%;
+      animation: bounce 1.4s ease-in-out infinite;
+    }
+
+    .loading-dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .loading-dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .loading-text {
+      font-family: 'Raleway', -apple-system, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #475569;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes glow {
+
+      0%,
+      100% {
+        opacity: 0.5;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+
+    @keyframes bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0.6);
+        opacity: 0.5;
+      }
+
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/index-CZ7okvgc.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor-react-CHTtJ3R8.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-ui-CJsnNj6O.js">
+  <link rel="modulepreload" crossorigin href="/assets/ui-components-DAB1rnrN.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-query-BAZnAx_z.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-carousel-CsUr9DZc.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-DGQ6T84Q.css">
+</head>
+
+<body>
+  <!-- LOADING SCREEN (Curtain Layer) -->
+  <div id="loader-curtain">
+    <div id="curtain-hole"></div>
+  </div>
+
+  <!-- LOADING SCREEN (Content Layer) -->
+  <div id="loader-content">
+    <div class="logo-container">
+      <div class="glow-ring"></div>
+      <div class="spinner"></div>
+      <img src="/loading-logo.png" alt="Smile Health" class="loader-logo" width="110" height="110" />
+    </div>
+    <div class="loading-dots">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="loading-text">Smile Health</div>
+  </div>
+
+  <!-- WEBSITE ROOT -->
+  <div id="root"></div>
+
+  <script>
+    const MIN_LOADING_TIME = 2500;
+    const startTime = Date.now();
+    let appReady = false;
+
+    function hideLoader() {
+      const elapsed = Date.now() - startTime;
+      const remaining = Math.max(0, MIN_LOADING_TIME - elapsed);
+
+      setTimeout(() => {
+        const content = document.getElementById('loader-content');
+        const hole = document.getElementById('curtain-hole');
+        const curtain = document.getElementById('loader-curtain');
+
+        if (content && hole) {
+          content.classList.add('fade');
+
+          // Expand slowly
+          setTimeout(() => {
+            hole.classList.add('expand');
+          }, 200);
+
+          // Cleanup delayed
+          setTimeout(() => {
+            document.body.style.overflow = 'auto'; // Unlock scroll
+            document.documentElement.style.overflow = 'auto';
+            if (content) content.remove();
+            if (curtain) curtain.remove();
+          }, 2600); // 2.5s + buffer
+        }
+      }, remaining);
+    }
+
+    const observer = new MutationObserver((_, obs) => {
+      const root = document.getElementById('root');
+      if (root && root.children.length > 0 && !appReady) {
+        appReady = true;
+        hideLoader();
+        obs.disconnect();
+      }
+    });
+    observer.observe(document.getElementById('root'), { childList: true, subtree: true });
+  </script>
+</body>
+
+</html>

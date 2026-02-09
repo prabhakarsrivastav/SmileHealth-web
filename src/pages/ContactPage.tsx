@@ -130,7 +130,7 @@ const ContactPage = () => {
                   <div>
                     <h3 className="font-bold text-lg mb-3 text-foreground">Email</h3>
                     <a href="mailto:smilehealthdental@gmail.com" className="text-lg font-semibold break-all" style={{ color: brandOrange }}>
-                      drtarun3001@gmail.com
+                      smilehealthdental@gmail.com
                     </a>
                   </div>
                 </div>

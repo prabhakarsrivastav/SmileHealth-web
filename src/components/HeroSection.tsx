@@ -40,8 +40,8 @@ const TextCarousel = () => {
         <div
           key={i}
           className={`absolute inset-x-0 top-0 flex flex-col items-center justify-start text-center px-4 md:px-8 pt-2 md:pt-4 lg:pt-6 transition-all duration-500 ease-in-out ${i === index
-              ? "opacity-100 transform translate-y-0"
-              : "opacity-0 transform -translate-y-3"
+            ? "opacity-100 transform translate-y-0"
+            : "opacity-0 transform -translate-y-3"
             }`}
         >
           <h3 className="text-sm md:text-lg lg:text-xl xl:text-2xl font-bold text-[#2B686C] mb-0.5 md:mb-1 uppercase leading-tight tracking-wide">
@@ -89,7 +89,7 @@ const HeroSection = () => {
                 style={{ borderColor: '#2B686C', color: '#2B686C' }}
                 asChild
               >
-                <a href="tel:4379139288" onMouseEnter={(e) => {
+                <a href="tel:6132250225" onMouseEnter={(e) => {
                   e.currentTarget.style.backgroundColor = '#96BBBE';
                   e.currentTarget.style.borderColor = '#96BBBE';
                   e.currentTarget.style.color = 'white';
@@ -100,7 +100,7 @@ const HeroSection = () => {
                     e.currentTarget.style.color = '#2B686C';
                   }}>
                   <Phone className="w-5 h-5 mr-2" />
-                  437-913-9288
+                  613-225-0225
                 </a>
               </Button>
             </div>

@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 import logo from "@/assets/black_whitelogo.webp";
 import { debug } from "@/lib/debug";
 
@@ -62,7 +62,7 @@ const Footer = () => {
               <div>
                 <p className="text-xs text-gray-500 mb-1">EMAIL</p>
                 <a href="mailto:smilehealthdental@gmail.com" className="text-gray-300 hover:text-[#d89a79] transition-colors break-all">
-                  drtarun3001@gmail.com
+                  smilehealthdental@gmail.com
                 </a>
               </div>
               <div>
@@ -118,8 +118,34 @@ const Footer = () => {
         <div className="pt-6 border-t border-gray-800">
           <div className="flex flex-col md:flex-row justify-center items-center gap-3 text-sm">
             <p className="text-gray-500">&copy; 2025 Smile Health Dental. All rights reserved.</p>
-            <div className="flex gap-4">
-
+            <div className="flex gap-6 mt-4 md:mt-0">
+              <a
+                href="https://www.facebook.com/smilehealthdentalottawa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-white transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-5 h-5" />
+              </a>
+              <a
+                href="https://www.instagram.com/smilehealthdentalottawa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-white transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram className="w-5 h-5" />
+              </a>
+              <a
+                href="https://www.linkedin.com/company/smile-health-dental/?originalSubdomain=ca"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-white transition-colors"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-5 h-5" />
+              </a>
             </div>
           </div>
         </div>

@@ -28,8 +28,8 @@ const CTASection = () => {
                 <Phone className="w-6 h-6 sm:w-7 sm:h-7" style={{ color: brandOrange }} />
               </div>
               <h3 className="font-bold text-base sm:text-lg mb-2 text-white">Call Us</h3>
-              <a href="tel:4379139288" className="text-base sm:text-lg hover:underline text-white/90">
-                437-913-9288
+              <a href="tel:6132250225" className="text-base sm:text-lg hover:underline text-white/90">
+                613-225-0225
               </a>
             </div>
             <div className="rounded-2xl p-5 sm:p-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105 backdrop-blur-sm" style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', border: `2px solid ${brandBlue}40` }}>
@@ -44,7 +44,7 @@ const CTASection = () => {
                 <MapPin className="w-6 h-6 sm:w-7 sm:h-7" style={{ color: brandOrange }} />
               </div>
               <h3 className="font-bold text-base sm:text-lg mb-2 text-white">Visit Us</h3>
-              <p className="text-sm text-white/80">123 Main St, North York</p>
+              <p className="text-sm text-white/80">888 Meadowlands Drive East, Ottawa</p>
             </div>
           </div>
 

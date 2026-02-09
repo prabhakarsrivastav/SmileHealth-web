@@ -37,7 +37,7 @@ const BUSINESS_INFO = {
     sameAs: [
         "https://www.facebook.com/smilehealthdentalottawa",
         "https://www.instagram.com/smilehealthdentalottawa/",
-        "https://ca.linkedin.com/company/smile-health-dental",
+        "https://www.linkedin.com/company/smile-health-dental/?originalSubdomain=ca",
         "https://smile-health-dental.localo.site/"
     ],
     founder: {

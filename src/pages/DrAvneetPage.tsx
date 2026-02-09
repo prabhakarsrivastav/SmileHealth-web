@@ -100,7 +100,7 @@ const DrAvneetPage = () => {
                   }}
                 >
                   <Phone className="w-5 h-5 mr-2" />
-                  437-913-9288
+                  613-225-0225
                 </Button>
               </div>
             </div>
@@ -372,9 +372,9 @@ const DrAvneetPage = () => {
               style={{ color: brandBlue }}
               asChild
             >
-              <a href="tel:4379139288">
+              <a href="tel:6132250225">
                 <Phone className="w-5 h-5 mr-2" />
-                437-913-9288
+                613-225-0225
               </a>
             </Button>
           </div>

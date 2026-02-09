@@ -442,7 +442,7 @@ const CDCPPage = () => {
             <div className="grid md:grid-cols-2 gap-6 mb-8">
               {/* Phone Card */}
               <a
-                href="tel:4379139288"
+                href="tel:6132250225"
                 className="bg-white rounded-3xl p-10 border-2 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 group shadow-xl"
                 style={{ borderColor: '#E0F5F7' }}
               >
@@ -456,14 +456,14 @@ const CDCPPage = () => {
                   <div>
                     <h3 className="font-bold text-slate-900 mb-3 text-xl">Call Us</h3>
                     <p className="text-slate-600 font-light mb-5 leading-relaxed">Speak with our team about your CDCP coverage</p>
-                    <p className="font-bold text-xl" style={{ color: '#2B686C' }}>(437) 913-9288</p>
+                    <p className="font-bold text-xl" style={{ color: '#2B686C' }}>613-225-0225</p>
                   </div>
                 </div>
               </a>
 
               {/* Email Card */}
               <a
-                href="mailto:info@smilehealth.ca"
+                href="mailto:smilehealthdental@gmail.com"
                 className="bg-white rounded-3xl p-10 border-2 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 group shadow-xl"
                 style={{ borderColor: '#E0F5F7' }}
               >
@@ -477,7 +477,7 @@ const CDCPPage = () => {
                   <div>
                     <h3 className="font-bold text-slate-900 mb-3 text-xl">Email Us</h3>
                     <p className="text-slate-600 font-light mb-5 leading-relaxed">Send us your questions anytime</p>
-                    <p className="font-bold text-xl" style={{ color: '#2B686C' }}>info@smilehealth.ca</p>
+                    <p className="font-bold text-xl" style={{ color: '#2B686C' }}>smilehealthdental@gmail.com</p>
                   </div>
                 </div>
               </a>

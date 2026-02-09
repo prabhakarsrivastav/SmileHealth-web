@@ -304,9 +304,17 @@ const BlogPage = () => {
           <h2 className="text-5xl md:text-6xl font-bold text-white mb-8 leading-tight">
             Have Dental<br />Questions?
           </h2>
-          <p className="text-xl text-white mb-6 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl text-white mb-10 max-w-2xl mx-auto leading-relaxed">
             Can't find what you're looking for? Schedule a consultation with Dr. Avneet Dhaliwal and get personalized dental advice.
           </p>
+          <Button
+            className="h-14 px-10 rounded-full text-white text-lg font-semibold shadow-xl hover:scale-105 transition-transform"
+            style={{ backgroundColor: brandOrange }}
+            onClick={() => navigate('/#emergency-form')}
+          >
+            <Calendar className="w-5 h-5 mr-2" />
+            Book Appointment
+          </Button>
         </div>
       </section>
 

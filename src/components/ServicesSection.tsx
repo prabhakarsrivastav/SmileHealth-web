@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ChevronDown, X } from "lucide-react";
+import { ChevronDown, X, Calendar } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useNavigationWithLoading } from "@/hooks/useNavigationWithLoading";
 import { BACKEND_URL } from "@/lib/utils";
 import dentalCleaning from "@/assets/dental-cleaning.webp";
 import perfectSmile from "@/assets/perfect-smile.webp";
@@ -54,6 +55,7 @@ const mainServices = [
 ];
 
 const ServicesSection = () => {
+  const navigate = useNavigationWithLoading();
   const [expandedService, setExpandedService] = useState<number | null>(1);
   const [selectedModalService, setSelectedModalService] = useState<number | null>(null);
   const [publishedServices, setPublishedServices] = useState<any[] | null>(null);
@@ -215,6 +217,7 @@ const ServicesSection = () => {
             size="lg"
             variant="teal"
             className="text-white text-lg px-10 py-6 rounded-xl shadow-lg hover:shadow-xl transition-all font-bold"
+            onClick={() => navigate('/#emergency-form')}
           >
             Request an Appointment Today
           </Button>
@@ -336,6 +339,10 @@ const ServicesSection = () => {
                     <Button
                       variant="teal"
                       className="flex-1 text-white py-3 rounded-xl font-semibold hover:shadow-lg transition-all text-base"
+                      onClick={() => {
+                        setSelectedModalService(null);
+                        navigate('/#emergency-form');
+                      }}
                     >
                       Request an Appointment
                     </Button>

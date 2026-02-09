@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigationWithLoading } from "@/hooks/useNavigationWithLoading";
 import { AlertCircle, Clock, Phone, CheckCircle, Heart, Zap, Shield, Ambulance, AlertTriangle, Wrench, Star, Award, Users, Eye, Activity, Target, TrendingUp, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
@@ -219,7 +220,7 @@ interface StaticServiceRendererProps {
   serviceKey: string;
 }
 
-const renderHeroSection = (serviceData: any, serviceKey?: string) => {
+const renderHeroSection = (serviceData: any, serviceKey?: string, navigate?: any) => {
   if (!serviceData.hero?.enabled) return null;
 
   return (
@@ -335,6 +336,7 @@ const renderHeroSection = (serviceData: any, serviceKey?: string) => {
                 variant="teal"
                 className="px-8 py-4 rounded-xl font-semibold text-white shadow-lg"
                 style={{ backgroundColor: '#2B686C' }}
+                onClick={() => navigate('/#emergency-form')}
               >
                 {serviceData.hero.primaryButtonText}
               </Button>
@@ -555,7 +557,7 @@ const renderFAQSection = (serviceData: any) => {
   );
 }
 
-const renderCTASection = (serviceData: any) => {
+const renderCTASection = (serviceData: any, navigate?: any) => {
   if (!serviceData.cta?.enabled) return null;
 
   return (
@@ -577,6 +579,7 @@ const renderCTASection = (serviceData: any) => {
             variant="teal"
             className="px-8 sm:px-10 py-4 rounded-xl font-semibold text-base sm:text-lg shadow-xl text-white"
             style={{ backgroundColor: '#F38821' }}
+            onClick={() => navigate('/#emergency-form')}
           >
             {serviceData.cta.primaryButtonText}
           </Button>
@@ -692,7 +695,7 @@ const renderIntroductionSection = (serviceData: any) => {
 }
 
 // Section renderer map
-const sectionRenderers: Record<string, (serviceData: any, serviceKey?: string) => JSX.Element | null> = {
+const sectionRenderers: Record<string, (serviceData: any, serviceKey?: string, navigate?: any) => JSX.Element | null> = {
   hero: renderHeroSection,
   introduction: renderIntroductionSection,
   benefits: renderBenefitsSection,
@@ -706,6 +709,7 @@ const sectionRenderers: Record<string, (serviceData: any, serviceKey?: string) =
 
 // Main component
 export function StaticServiceRenderer({ serviceKey }: StaticServiceRendererProps) {
+  const navigate = useNavigationWithLoading();
   const [serviceData, setServiceData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
@@ -739,7 +743,7 @@ export function StaticServiceRenderer({ serviceKey }: StaticServiceRendererProps
     // Check if it's a section
     const renderer = sectionRenderers[itemId];
     if (renderer) {
-      return <div key={`${itemId}-${index}`}>{renderer(serviceData, serviceKey)}</div>;
+      return <div key={`${itemId}-${index}`}>{renderer(serviceData, serviceKey, navigate)}</div>;
     }
 
     // Check if it's a component
@@ -790,7 +794,7 @@ export function StaticServiceRenderer({ serviceKey }: StaticServiceRendererProps
             .map((sectionName: string, index: number) => {
               const renderer = sectionRenderers[sectionName];
               if (renderer) {
-                return <div key={`${sectionName}-${index}`}>{renderer(serviceData, serviceKey)}</div>;
+                return <div key={`${sectionName}-${index}`}>{renderer(serviceData, serviceKey, navigate)}</div>;
               }
               return null;
             })}

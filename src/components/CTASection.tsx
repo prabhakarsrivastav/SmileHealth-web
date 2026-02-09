@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Calendar, Phone, MapPin } from "lucide-react";
+import { useNavigationWithLoading } from "@/hooks/useNavigationWithLoading";
 
 const CTASection = () => {
+  const navigate = useNavigationWithLoading();
   const deepBlue = '#0d4563';
   const brandBlue = '#2B686C';
   const brandOrange = '#F38821';
@@ -32,7 +34,11 @@ const CTASection = () => {
                 613-225-0225
               </a>
             </div>
-            <div className="rounded-2xl p-5 sm:p-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105 backdrop-blur-sm" style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', border: `2px solid ${brandBlue}40` }}>
+            <div
+              className="rounded-2xl p-5 sm:p-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105 backdrop-blur-sm cursor-pointer"
+              style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', border: `2px solid ${brandBlue}40` }}
+              onClick={() => navigate('/#emergency-form')}
+            >
               <div className="w-12 h-12 sm:w-14 sm:h-14 mx-auto mb-4 flex items-center justify-center rounded-full hover:scale-110 transition-transform duration-300" style={{ backgroundColor: `${brandOrange}30` }}>
                 <Calendar className="w-6 h-6 sm:w-7 sm:h-7" style={{ color: brandOrange }} />
               </div>

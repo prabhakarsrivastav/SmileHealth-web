@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Phone, Calendar } from "lucide-react";
 import { HeroImageCarousel } from "./HeroImageCarousel";
+import { useNavigationWithLoading } from "@/hooks/useNavigationWithLoading";
 
 const TextCarousel = () => {
   const [index, setIndex] = useState(0);
@@ -59,6 +60,7 @@ const TextCarousel = () => {
 };
 
 const HeroSection = () => {
+  const navigate = useNavigationWithLoading();
   return (
     <section id="home" className="relative py-12 sm:py-14 lg:py-16 overflow-hidden" style={{ background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0.98) 50%, rgba(240, 249, 255, 0.2) 100%)' }}>
       <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'linear-gradient(135deg, rgba(39, 168, 224, 0.1) 0%, rgba(243, 136, 33, 0.1) 100%)' }}></div>
@@ -78,7 +80,12 @@ const HeroSection = () => {
               Experience exceptional dental care in a warm, welcoming environment. Our expert team combines advanced technology with compassionate service to give you the smile you deserve.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Button size="lg" variant="teal" className="text-white text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-5 shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 font-semibold rounded-xl">
+              <Button
+                size="lg"
+                variant="teal"
+                className="text-white text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-5 shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 font-semibold rounded-xl"
+                onClick={() => navigate('/#emergency-form')}
+              >
                 <Calendar className="w-5 h-5 mr-2" />
                 Request an Appointment
               </Button>

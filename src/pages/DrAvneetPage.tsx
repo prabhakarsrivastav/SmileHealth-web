@@ -2,9 +2,11 @@ import { Award, Heart, BookOpen, Users, Target, Zap, GraduationCap, CheckCircle,
 import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { useNavigationWithLoading } from "@/hooks/useNavigationWithLoading";
 import { Helmet } from "react-helmet";
 
 const DrAvneetPage = () => {
+  const navigate = useNavigationWithLoading();
   const brandBlue = '#2B686C';
   const brandOrange = '#F38821';
 
@@ -80,6 +82,7 @@ const DrAvneetPage = () => {
                 <Button
                   className="px-6 py-5 rounded-xl font-bold text-white shadow-lg hover:shadow-2xl transition-all hover:scale-105"
                   style={{ backgroundColor: brandBlue }}
+                  onClick={() => navigate('/#emergency-form')}
                 >
                   <Calendar className="w-5 h-5 mr-2" />
                   Book Appointment
@@ -363,6 +366,7 @@ const DrAvneetPage = () => {
             <Button
               className="px-10 py-6 rounded-xl font-bold text-lg shadow-2xl hover:scale-105 transition-all"
               style={{ backgroundColor: brandOrange, color: 'white' }}
+              onClick={() => navigate('/#emergency-form')}
             >
               <Calendar className="w-5 h-5 mr-2" />
               Book Appointment

@@ -8,8 +8,12 @@ import {
 } from "@/components/ui/accordion";
 import { Helmet } from "react-helmet";
 import { FAQSchema } from "@/components/SchemaMarkup";
+import { Button } from "@/components/ui/button";
+import { useNavigationWithLoading } from "@/hooks/useNavigationWithLoading";
+import { Calendar, Phone } from "lucide-react";
 
 const FAQPage = () => {
+    const navigate = useNavigationWithLoading();
     const generalFaqs = [
         {
             question: "Do both Smile Health Dental Clinics offer emergency dentistry?",
@@ -202,6 +206,39 @@ const FAQPage = () => {
                     </div>
                 </section>
             </main>
+
+            {/* CTA Section */}
+            <section className="py-20 px-6 relative overflow-hidden" style={{ background: `linear-gradient(135deg, #2B686C 0%, #0d4563 100%)` }}>
+                <div className="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl opacity-20" style={{ backgroundColor: '#F38821' }}></div>
+                <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full blur-3xl opacity-20" style={{ backgroundColor: 'white' }}></div>
+
+                <div className="container mx-auto text-center relative z-10">
+                    <h2 className="text-4xl lg:text-6xl font-black text-white mb-6 leading-tight">
+                        Still Have Questions?
+                    </h2>
+                    <p className="text-xl text-white/80 mb-10 max-w-2xl mx-auto">
+                        We're here to help! Book an appointment today and discover why families in Ottawa trust Smile Health Dental.
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-4">
+                        <Button
+                            className="h-14 px-10 rounded-xl font-bold text-lg shadow-2xl hover:scale-105 transition-all text-white"
+                            style={{ backgroundColor: '#F38821' }}
+                            onClick={() => navigate('/#emergency-form')}
+                        >
+                            <Calendar className="w-5 h-5 mr-2" />
+                            Book Appointment
+                        </Button>
+                        <Button
+                            className="h-14 px-10 rounded-xl font-bold text-lg bg-white hover:bg-gray-100 shadow-2xl transition-all hover:scale-105"
+                            style={{ color: '#2B686C' }}
+                            onClick={() => window.location.href = 'tel:437-913-9288'}
+                        >
+                            <Phone className="w-5 h-5 mr-2" />
+                            437-913-9288
+                        </Button>
+                    </div>
+                </div>
+            </section>
 
             <Footer />
         </div>

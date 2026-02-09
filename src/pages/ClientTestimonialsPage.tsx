@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import GoogleReviewsSection from "@/components/GoogleReviewsSection";
 import heroImg from '@/assets/service4/Gemini_Generated_Image_3qsvb83qsvb83qsv.webp';
 import { Helmet } from "react-helmet";
+import { useNavigationWithLoading } from "@/hooks/useNavigationWithLoading";
 
 const testimonials = [
   {
@@ -89,6 +90,7 @@ const ClientTestimonialsPage = () => {
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [isAutoScrolling, setIsAutoScrolling] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const navigate = useNavigationWithLoading();
   const brandBlue = '#2B686C';
   const brandOrange = '#F38821';
 
@@ -656,6 +658,7 @@ const ClientTestimonialsPage = () => {
                 background: `linear-gradient(135deg, ${brandOrange}, #D4A68A)`,
                 boxShadow: `0 8px 24px ${brandOrange}30`
               }}
+              onClick={() => navigate('/#emergency-form')}
             >
               <span className="flex items-center gap-2">
                 Book Your Appointment

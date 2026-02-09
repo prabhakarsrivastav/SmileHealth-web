@@ -2,10 +2,12 @@ import { Shield, CreditCard, CheckCircle, DollarSign, Heart, FileText, Phone, Ca
 import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { useNavigationWithLoading } from "@/hooks/useNavigationWithLoading";
 import InsuranceCarousel from "@/components/InsuranceCarousel";
 import { Helmet } from "react-helmet";
 
 const InsuranceFinancingPage = () => {
+    const navigate = useNavigationWithLoading();
     const brandBlue = '#2B686C';
     const brandOrange = '#F38821';
 
@@ -78,6 +80,7 @@ const InsuranceFinancingPage = () => {
                                     style={{ borderColor: brandBlue, color: brandBlue }}
                                     onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#96BBBE'; e.currentTarget.style.color = 'white'; e.currentTarget.style.borderColor = '#96BBBE'; }}
                                     onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'white'; e.currentTarget.style.color = brandBlue; e.currentTarget.style.borderColor = brandBlue; }}
+                                    onClick={() => navigate('/#emergency-form')}
                                 >
                                     <Calendar className="w-5 h-5 mr-2" />
                                     Book Appointment
@@ -228,6 +231,7 @@ const InsuranceFinancingPage = () => {
                         <Button
                             className="h-16 px-10 rounded-xl font-bold text-lg shadow-2xl hover:scale-105 transition-all"
                             style={{ backgroundColor: brandOrange, color: 'white' }}
+                            onClick={() => navigate('/#emergency-form')}
                         >
                             <Calendar className="w-5 h-5 mr-2" />
                             Book Consultation

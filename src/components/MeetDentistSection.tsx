@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Stethoscope, Smile, Shield, Star } from "lucide-react";
 import doctorImage from "@/assets/doctorimage.webp";
+import { useNavigationWithLoading } from "@/hooks/useNavigationWithLoading";
 
 const MeetDentistSection = () => {
+  const navigate = useNavigationWithLoading();
   const brandBlue = '#2B686C';
   const brandOrange = '#F38821';
 
@@ -109,6 +111,7 @@ const MeetDentistSection = () => {
             <Button
               variant="teal"
               className="w-full text-white text-sm sm:text-base lg:text-lg py-4 sm:py-5 lg:py-6 rounded-xl font-bold shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
+              onClick={() => navigate('/#emergency-form')}
             >
               Request an Appointment Today
             </Button>

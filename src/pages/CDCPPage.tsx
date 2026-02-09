@@ -2,11 +2,13 @@ import { useState } from "react";
 import { CheckCircle2, AlertCircle, HelpCircle, ArrowRight, ExternalLink, Phone, Mail, Calendar } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { useNavigationWithLoading } from "@/hooks/useNavigationWithLoading";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import heroImg from '@/assets/service3/Gemini_Generated_Image_cla59acla59acla5.webp';
 import { Helmet } from "react-helmet";
 
 const CDCPPage = () => {
+  const navigate = useNavigationWithLoading();
   const lightBlue = '#2B686C';
   const brandOrange = '#F38821';
   const accentGreen = '#F38821';
@@ -520,14 +522,14 @@ const CDCPPage = () => {
             <p className="text-xl text-white/80 font-light">
               We accept CDCP coverage and are ready to help you get the dental care you need.
             </p>
-            <a
-              href="/contact"
+            <button
+              onClick={() => navigate('/#emergency-form')}
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-white transition-all duration-300 hover:shadow-lg"
               style={{ backgroundColor: '#F38821' }}
             >
               <Calendar className="w-5 h-5" />
               Request an Appointment
-            </a>
+            </button>
           </div>
         </div>
       </section>

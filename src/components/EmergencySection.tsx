@@ -78,7 +78,7 @@ const EmergencySection = () => {
         title="Request Received!"
         message="Thank you for contacting us. We'll review your emergency request and get back to you as soon as possible."
       />
-      <section className="py-10 sm:py-12 lg:py-14 relative overflow-hidden w-full" style={{ background: 'linear-gradient(135deg, rgba(255, 244, 230, 0.5) 0%, rgba(240, 249, 255, 0.4) 100%)' }}>
+      <section id="emergency-form" className="py-10 sm:py-12 lg:py-14 relative overflow-hidden w-full" style={{ background: 'linear-gradient(135deg, rgba(255, 244, 230, 0.5) 0%, rgba(240, 249, 255, 0.4) 100%)' }}>
         {/* Decorative elements */}
         <div className="absolute top-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-gradient-to-br from-blue-100/20 to-sky-100/20 rounded-full blur-3xl -mr-32 sm:-mr-48 -mt-32 sm:-mt-48"></div>
         <div className="absolute bottom-0 left-0 w-64 h-64 sm:w-96 sm:h-96 bg-gradient-to-tr from-blue-100/20 to-cyan-100/20 rounded-full blur-3xl -ml-32 sm:-ml-48 -mb-32 sm:-mb-48"></div>

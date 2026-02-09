@@ -3,13 +3,30 @@ import { useLocation } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 
 const ScrollToTop = () => {
-    const { pathname } = useLocation();
+    const { pathname, hash } = useLocation();
     const [isVisible, setIsVisible] = useState(false);
 
-    // Scroll to top when route changes
+    // Scroll to top or to hash when route/hash changes
     useEffect(() => {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-    }, [pathname]);
+        if (hash) {
+            // If there's a hash, scroll to the element after a brief delay to ensure DOM is ready
+            const id = hash.replace('#', '');
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                // If element not immediate, try again after a short delay
+                const timer = setTimeout(() => {
+                    const el = document.getElementById(id);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+                return () => clearTimeout(timer);
+            }
+        } else {
+            // Only scroll to top if there's no hash in the URL
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+    }, [pathname, hash]);
 
     // Show button when scrolled down
     useEffect(() => {

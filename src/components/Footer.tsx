@@ -108,7 +108,7 @@ const Footer = () => {
 
             <h4 className="font-bold text-base mb-2 mt-2" style={{ color: brandOrange }}>Policies</h4>
             <ul className="space-y-1 text-sm">
-              <li><a href="/" className="text-gray-400 hover:text-[#d89a79] transition-colors">Privacy Policy</a></li>
+              <li><a href="/privacy-policy" className="text-gray-400 hover:text-[#d89a79] transition-colors">Privacy Policy</a></li>
               <li><a href="/" className="text-gray-400 hover:text-[#d89a79] transition-colors">Terms & Conditions</a></li>
             </ul>
           </div>

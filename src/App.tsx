@@ -26,6 +26,7 @@ const CDCPPage = lazy(() => import("./pages/CDCPPage"));
 const EmployeeTestimonialsPage = lazy(() => import("./pages/EmployeeTestimonialsPage"));
 const DynamicServicePage = lazy(() => import("./pages/DynamicServicePage"));
 const FAQPage = lazy(() => import("./pages/FAQPage"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 
 // Service pages - lazy loaded
 const EmergencyDentistryPage = lazy(() => import("./pages/services/EmergencyDentistryPage"));
@@ -108,6 +109,7 @@ const AppContent = () => {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogDetailPage />} />
           <Route path="/faq" element={<FAQPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/services/:slug" element={<DynamicServicePage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

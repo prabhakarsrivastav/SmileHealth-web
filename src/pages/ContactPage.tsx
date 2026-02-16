@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,49 +13,32 @@ const ContactPage = () => {
   const lightBlue = '#2B686C';
   const brandOrange = '#F38821';
 
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    message: ''
-  });
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://webform.adit.com/webform/embed/023e443f-7719-43bd-97c3-cd056c4b0a75";
+    script.type = "text/javascript";
+    script.defer = true;
+    script.setAttribute("data-role", "form");
+    document.body.appendChild(script);
 
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+    return () => {
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
+    };
+  }, []);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
 
-    if (!formData.firstName || !formData.lastName || !formData.email || !formData.message) {
-      alert('Please fill in all fields');
-      return;
-    }
-
-    setLoading(true);
-    try {
-      // Simulate form submission
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      setSubmitted(true);
-      setFormData({ firstName: '', lastName: '', email: '', message: '' });
-      setTimeout(() => setSubmitted(false), 5000);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="min-h-screen">
       <Helmet>
         <title>Contact Smile Health Dental in Ottawa | Book Now</title>
         <meta name="description" content="Contact Smile Health Dental in Ottawa to schedule your appointment. We are conveniently located and ready to assist with all your dental needs." />
+        <script type="text/javascript"
+          src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDtLk_VKT1kaYTApFQYNG98M30Kp8YEghU&sensor=false&ver=3.0.0&sensor=false">
+        </script>
       </Helmet>
       <AnnouncementBar />
       <Navigation />
@@ -174,89 +157,12 @@ const ContactPage = () => {
                   Fill out the form below and we'll get back to you as soon as possible.
                 </p>
 
-                {submitted && (
-                  <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: '#F3882120', border: `2px solid #F38821` }}>
-                    <p className="text-orange-700 font-semibold">Thank you! Your message has been sent successfully.</p>
-                  </div>
-                )}
-
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Name Row */}
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label className="text-sm font-semibold text-foreground">
-                        First Name <span style={{ color: brandOrange }}>*</span>
-                      </label>
-                      <Input
-                        type="text"
-                        name="firstName"
-                        value={formData.firstName}
-                        onChange={handleInputChange}
-                        placeholder="John"
-                        className="border-2 border-gray-200 focus:border-[#2B686C] focus:outline-none rounded-lg px-4 py-3"
-                        required
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-semibold text-foreground">
-                        Last Name <span style={{ color: brandOrange }}>*</span>
-                      </label>
-                      <Input
-                        type="text"
-                        name="lastName"
-                        value={formData.lastName}
-                        onChange={handleInputChange}
-                        placeholder="Doe"
-                        className="border-2 border-gray-200 focus:border-[#2B686C] focus:outline-none rounded-lg px-4 py-3"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  {/* Email */}
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-foreground">
-                      Email Address <span style={{ color: brandOrange }}>*</span>
-                    </label>
-                    <Input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      placeholder="john@example.com"
-                      className="border-2 border-gray-200 focus:border-[#2B686C] focus:outline-none rounded-lg px-4 py-3"
-                      required
-                    />
-                  </div>
-
-                  {/* Message */}
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-foreground">
-                      Message <span style={{ color: brandOrange }}>*</span>
-                    </label>
-                    <Textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      placeholder="Tell us about your dental needs or any questions you have..."
-                      rows={6}
-                      className="border-2 border-gray-200 focus:border-[#2B686C] focus:outline-none rounded-lg px-4 py-3 resize-none"
-                      required
-                    />
-                  </div>
-
-                  {/* Submit Button */}
-                  <Button
-                    type="submit"
-                    size="lg"
-                    disabled={loading}
-                    className="w-full text-white font-bold text-base py-3 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
-                    style={{ backgroundColor: '#2B686C' }}
-                  >
-                    <Send className="w-5 h-5 mr-2" />
-                    {loading ? 'Sending...' : 'Send Message'}
-                  </Button>
-                </form>
+                {/* Adit App Web Form Container */}
+                <div className="min-h-[400px]">
+                  <div dangerouslySetInnerHTML={{
+                    __html: '<aditAppForm id="aditAppWebForm_023e443f-7719-43bd-97c3-cd056c4b0a75"></aditAppForm>'
+                  }} />
+                </div>
               </div>
             </div>
           </div>

@@ -236,10 +236,15 @@
   <script type="module" src="/src/main.tsx"></script>
   <script>
     const MIN_LOADING_TIME = 2500;
+    const MAX_LOADING_TIME = 12000;
     const startTime = Date.now();
     let appReady = false;
+    let loaderHidden = false;
 
     function hideLoader() {
+      if (loaderHidden) return;
+      loaderHidden = true;
+
       const elapsed = Date.now() - startTime;
       const remaining = Math.max(0, MIN_LOADING_TIME - elapsed);
 
@@ -266,6 +271,11 @@
         }
       }, remaining);
     }
+
+    // Safety fallback: never keep users blocked on splash forever.
+    setTimeout(() => {
+      hideLoader();
+    }, MAX_LOADING_TIME);
 
     const observer = new MutationObserver((_, obs) => {
       const root = document.getElementById('root');

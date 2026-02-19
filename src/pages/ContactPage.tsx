@@ -15,18 +15,7 @@ const ContactPage = () => {
   const lightBlue = '#2B686C';
   const brandOrange = '#F38821';
 
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = "//webform.adit.com/webform/embed/4442dcc5-d6aa-4cd7-aa9a-27afd3686bb4";
-    script.type = "text/javascript";
-    script.defer = true;
-    script.setAttribute('data-role', 'form');
-    document.body.appendChild(script);
 
-    return () => {
-      document.body.removeChild(script);
-    }
-  }, []);
 
 
 
@@ -42,6 +31,7 @@ const ContactPage = () => {
         <script type="text/javascript"
           src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDtLk_VKT1kaYTApFQYNG98M30Kp8YEghU&sensor=false&ver=3.0.0&sensor=false">
         </script>
+        <script type="text/javascript" defer src="https://webform.adit.com/webform/embed/4442dcc5-d6aa-4cd7-aa9a-27afd3686bb4" data-role="form"></script>
       </Helmet>
       <AnnouncementBar />
       <Navigation />

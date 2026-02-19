@@ -8,48 +8,28 @@ import Footer from "@/components/Footer";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import { Helmet } from "react-helmet";
 
+import "../AditForm.css";
+
 const ContactPage = () => {
   const brandBlue = '#2B686C';
   const lightBlue = '#2B686C';
   const brandOrange = '#F38821';
 
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    message: ''
-  });
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = "//webform.adit.com/webform/embed/4442dcc5-d6aa-4cd7-aa9a-27afd3686bb4";
+    script.type = "text/javascript";
+    script.defer = true;
+    script.setAttribute('data-role', 'form');
+    document.body.appendChild(script);
 
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!formData.firstName || !formData.lastName || !formData.email || !formData.message) {
-      alert('Please fill in all fields');
-      return;
+    return () => {
+      document.body.removeChild(script);
     }
+  }, []);
 
-    setLoading(true);
-    try {
-      // Simulate form submission
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      setSubmitted(true);
-      setFormData({ firstName: '', lastName: '', email: '', message: '' });
-      setTimeout(() => setSubmitted(false), 5000);
-    } finally {
-      setLoading(false);
-    }
-  };
+
+
 
 
 
@@ -180,89 +160,9 @@ const ContactPage = () => {
                   Fill out the form below and we'll get back to you as soon as possible.
                 </p>
 
-                {submitted && (
-                  <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: '#F3882120', border: `2px solid #F38821` }}>
-                    <p className="text-orange-700 font-semibold">Thank you! Your message has been sent successfully.</p>
-                  </div>
-                )}
-
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Name Row */}
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label className="text-sm font-semibold text-foreground">
-                        First Name <span style={{ color: brandOrange }}>*</span>
-                      </label>
-                      <Input
-                        type="text"
-                        name="firstName"
-                        value={formData.firstName}
-                        onChange={handleInputChange}
-                        placeholder="John"
-                        className="border-2 border-gray-200 focus:border-[#2B686C] focus:outline-none rounded-lg px-4 py-3"
-                        required
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-semibold text-foreground">
-                        Last Name <span style={{ color: brandOrange }}>*</span>
-                      </label>
-                      <Input
-                        type="text"
-                        name="lastName"
-                        value={formData.lastName}
-                        onChange={handleInputChange}
-                        placeholder="Doe"
-                        className="border-2 border-gray-200 focus:border-[#2B686C] focus:outline-none rounded-lg px-4 py-3"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  {/* Email */}
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-foreground">
-                      Email Address <span style={{ color: brandOrange }}>*</span>
-                    </label>
-                    <Input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      placeholder="john@example.com"
-                      className="border-2 border-gray-200 focus:border-[#2B686C] focus:outline-none rounded-lg px-4 py-3"
-                      required
-                    />
-                  </div>
-
-                  {/* Message */}
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-foreground">
-                      Message <span style={{ color: brandOrange }}>*</span>
-                    </label>
-                    <Textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      placeholder="Tell us about your dental needs or any questions you have..."
-                      rows={6}
-                      className="border-2 border-gray-200 focus:border-[#2B686C] focus:outline-none rounded-lg px-4 py-3 resize-none"
-                      required
-                    />
-                  </div>
-
-                  {/* Submit Button */}
-                  <Button
-                    type="submit"
-                    size="lg"
-                    disabled={loading}
-                    className="w-full text-white font-bold text-base py-3 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
-                    style={{ backgroundColor: '#2B686C' }}
-                  >
-                    <Send className="w-5 h-5 mr-2" />
-                    {loading ? 'Sending...' : 'Send Message'}
-                  </Button>
-                </form>
+                <div className="adit-form-container">
+                  <aditAppForm id="aditAppWebForm_4442dcc5-d6aa-4cd7-aa9a-27afd3686bb4"></aditAppForm>
+                </div>
               </div>
             </div>
           </div>

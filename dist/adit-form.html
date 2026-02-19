@@ -176,6 +176,27 @@
     
     <script>
         (function () {
+            function normalizeAditPayloadInputs() {
+                var form = document.querySelector('form[id^="aditAppWebFormId_"]');
+                if (!form) {
+                    return;
+                }
+
+                // Prevent Adit loop from including an empty JSON key: "" : ""
+                // (button has id but no name; their loop includes all form elements with id).
+                var submitButton = form.querySelector('button[type="button"][id$="-btn"]');
+                if (submitButton && !submitButton.hasAttribute('data-id-removed')) {
+                    submitButton.removeAttribute('id');
+                    submitButton.setAttribute('data-id-removed', 'true');
+                }
+
+                // Keep source stable for backend attribution validation.
+                var sourceInput = form.querySelector('input[name="source"]');
+                if (sourceInput) {
+                    sourceInput.value = 'ADIT';
+                }
+            }
+
             function postParentHeight() {
                 if (window.parent && window.parent.postMessage) {
                     const height = document.body.scrollHeight;
@@ -183,10 +204,16 @@
                 }
             }
 
-            // Resize iframe based on initial and dynamic form height.
-            window.addEventListener('load', postParentHeight);
+            // Keep iframe sized and normalize dynamic Adit DOM updates.
+            window.addEventListener('load', function () {
+                normalizeAditPayloadInputs();
+                postParentHeight();
+            });
 
-            const resizeObserver = new MutationObserver(postParentHeight);
+            const resizeObserver = new MutationObserver(function () {
+                normalizeAditPayloadInputs();
+                postParentHeight();
+            });
             resizeObserver.observe(document.body, { childList: true, subtree: true, attributes: true });
         })();
     </script>

@@ -15,6 +15,23 @@ const ContactPage = () => {
   const lightBlue = '#2B686C';
   const brandOrange = '#F38821';
 
+  const [iframeHeight, setIframeHeight] = useState(600);
+
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      // Ensure we only listen to messages from our iframe
+      if (event.data && event.data.type === 'adit-form-resize') {
+        const newHeight = event.data.height;
+        if (newHeight > 0) {
+          setIframeHeight(newHeight + 50);
+        }
+      }
+    };
+
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, []);
+
 
 
 
@@ -28,9 +45,6 @@ const ContactPage = () => {
       <Helmet>
         <title>Contact Smile Health Dental in Ottawa | Book Now</title>
         <meta name="description" content="Contact Smile Health Dental in Ottawa to schedule your appointment. We are conveniently located and ready to assist with all your dental needs." />
-        <script type="text/javascript"
-          src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDtLk_VKT1kaYTApFQYNG98M30Kp8YEghU&sensor=false&ver=3.0.0&sensor=false">
-        </script>
       </Helmet>
       <AnnouncementBar />
       <Navigation />
@@ -150,7 +164,17 @@ const ContactPage = () => {
                 </p>
 
                 <div className="adit-form-container">
-                  <aditAppForm id="aditAppWebForm_4442dcc5-d6aa-4cd7-aa9a-27afd3686bb4"></aditAppForm>
+                  <iframe
+                    src="/adit-form.html"
+                    title="Contact Form"
+                    style={{
+                      width: '100%',
+                      height: `${iframeHeight}px`,
+                      border: 'none',
+                      overflow: 'hidden'
+                    }}
+                    scrolling="no"
+                  />
                 </div>
               </div>
             </div>

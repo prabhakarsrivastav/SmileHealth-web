@@ -150,6 +150,27 @@
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script>
+        // Adit scripts call heapbox/datepicker even on forms that don't need those controls.
+        // Provide safe no-op fallbacks to prevent hard runtime failures.
+        (function () {
+            if (!window.jQuery || !window.jQuery.fn) {
+                return;
+            }
+
+            if (typeof window.jQuery.fn.heapbox !== 'function') {
+                window.jQuery.fn.heapbox = function () {
+                    return this;
+                };
+            }
+
+            if (typeof window.jQuery.fn.datepicker !== 'function') {
+                window.jQuery.fn.datepicker = function () {
+                    return this;
+                };
+            }
+        })();
+    </script>
     <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDtLk_VKT1kaYTApFQYNG98M30Kp8YEghU&sensor=false&ver=3.0.0&sensor=false"></script>
     <script type="text/javascript" defer src="//webform.adit.com/webform/embed/4442dcc5-d6aa-4cd7-aa9a-27afd3686bb4" data-role="form"></script>
     

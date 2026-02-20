@@ -1,44 +1,77 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, CheckCircle } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import { Helmet } from "react-helmet";
-
-import "../AditForm.css";
+import ThankYouModal from "@/components/ThankYouModal";
+import { BACKEND_URL } from "@/lib/utils";
 
 const ContactPage = () => {
   const brandBlue = '#2B686C';
   const lightBlue = '#2B686C';
   const brandOrange = '#F38821';
 
-  const [iframeHeight, setIframeHeight] = useState(600);
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    message: '',
+    phone: '',
+  });
 
-  useEffect(() => {
-    const handleMessage = (event: MessageEvent) => {
-      // Ensure we only listen to messages from our iframe
-      if (event.data && event.data.type === 'adit-form-resize') {
-        const newHeight = event.data.height;
-        if (newHeight > 0) {
-          setIframeHeight(newHeight + 50);
-        }
+  const [submitted, setSubmitted] = useState(false);
+  const [showThankYou, setShowThankYou] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/form-submissions/submit`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          formType: 'contact',
+          formData: formData
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setShowThankYou(true);
+        setSubmitted(true);
+        setFormData({
+          firstName: '',
+          lastName: '',
+          email: '',
+          message: '',
+          phone: '',
+        });
+      } else {
+        console.error('Submission failed:', data);
+        alert(`Failed to submit form: ${data.message || 'Please try again.'}`);
       }
-    };
-
-    window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
-  }, []);
-
-
-
-
-
-
-
-
+    } catch (error) {
+      console.error('Form submission error:', error);
+      alert(`An error occurred. Please check console for details.`);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div className="min-h-screen">
@@ -46,6 +79,14 @@ const ContactPage = () => {
         <title>Contact Smile Health Dental in Ottawa | Book Now</title>
         <meta name="description" content="Contact Smile Health Dental in Ottawa to schedule your appointment. We are conveniently located and ready to assist with all your dental needs." />
       </Helmet>
+
+      <ThankYouModal
+        isOpen={showThankYou}
+        onClose={() => setShowThankYou(false)}
+        title="Message Received!"
+        message="Thank you for contacting us. We'll review your message and get back to you as soon as possible."
+      />
+
       <AnnouncementBar />
       <Navigation />
 
@@ -163,19 +204,103 @@ const ContactPage = () => {
                   Fill out the form below and we'll get back to you as soon as possible.
                 </p>
 
-                <div className="adit-form-container">
-                  <iframe
-                    src="/adit-form.html"
-                    title="Contact Form"
-                    style={{
-                      width: '100%',
-                      height: `${iframeHeight}px`,
-                      border: 'none',
-                      overflow: 'hidden'
-                    }}
-                    scrolling="no"
-                  />
-                </div>
+                {submitted && (
+                  <div className="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 flex items-center gap-3">
+                    <CheckCircle className="w-5 h-5 text-green-600" />
+                    <div>
+                      <p className="font-semibold text-green-900">Message sent!</p>
+                      <p className="text-sm text-green-700">We'll get back to you shortly.</p>
+                    </div>
+                  </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <label className="block text-sm font-bold text-gray-700 mb-3">
+                      Full Name <span style={{ color: brandOrange }}>*</span>
+                    </label>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <input
+                          type="text"
+                          name="firstName"
+                          placeholder="First Name"
+                          value={formData.firstName}
+                          onChange={handleChange}
+                          className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-2 transition-all hover:border-gray-300"
+                          style={{ borderColor: 'rgb(229, 231, 235)' }}
+                          required
+                        />
+                      </div>
+                      <div>
+                        <input
+                          type="text"
+                          name="lastName"
+                          placeholder="Last Name"
+                          value={formData.lastName}
+                          onChange={handleChange}
+                          className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none transition-all hover:border-gray-300"
+                          required
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 mb-3">
+                        Email Address <span style={{ color: brandOrange }}>*</span>
+                      </label>
+                      <input
+                        type="email"
+                        name="email"
+                        placeholder="your@email.com"
+                        value={formData.email}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none transition-all hover:border-gray-300"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-bold text-gray-700 mb-3">
+                        Phone Number <span style={{ color: brandOrange }}>*</span>
+                      </label>
+                      <input
+                        type="tel"
+                        name="phone"
+                        placeholder="(123) 456-7890"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none transition-all hover:border-gray-300"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-bold text-gray-700 mb-3">
+                      Your Message <span style={{ color: brandOrange }}>*</span>
+                    </label>
+                    <textarea
+                      name="message"
+                      placeholder="How can we help you?"
+                      value={formData.message}
+                      onChange={handleChange}
+                      rows={5}
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none transition-all hover:border-gray-300 resize-none"
+                      required
+                    />
+                  </div>
+
+                  <Button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full font-bold py-4 rounded-xl text-white hover:opacity-90 transition-all duration-300 text-base uppercase tracking-wide shadow-lg hover:shadow-xl transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                    style={{ backgroundColor: brandOrange }}
+                  >
+                    {isSubmitting ? 'Sending Message...' : 'Send Message'}
+                  </Button>
+                </form>
               </div>
             </div>
           </div>

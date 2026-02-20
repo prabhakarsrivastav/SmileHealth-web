@@ -34,6 +34,7 @@ const NewPatientForm = () => {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
@@ -71,14 +72,14 @@ const NewPatientForm = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (validateForm()) {
+      setIsSubmitting(true);
       try {
-        await fetch(`${BACKEND_URL}/api/form-submissions/submit`, {
+        await fetch(`${BACKEND_URL}/api/new-patients/submit`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            formType: 'new-patient-registration',
             formData: formData
           }),
         });
@@ -116,6 +117,8 @@ const NewPatientForm = () => {
         } catch (e) {
           // ignore toast errors
         }
+      } finally {
+        setIsSubmitting(false);
       }
     }
   };
@@ -617,15 +620,26 @@ const NewPatientForm = () => {
             <div className="flex flex-col sm:flex-row gap-4">
               <Button
                 type="submit"
-                className="px-8 py-4 rounded-xl font-bold text-lg shadow-xl hover:shadow-2xl transition-all transform hover:scale-105 hover:-translate-y-1 flex-1 text-white border-0 relative overflow-hidden group"
+                disabled={isSubmitting}
+                className="px-8 py-4 rounded-xl font-bold text-lg shadow-xl hover:shadow-2xl transition-all transform hover:scale-105 hover:-translate-y-1 flex-1 text-white border-0 relative overflow-hidden group disabled:opacity-70 disabled:cursor-not-allowed"
                 style={{ background: `linear-gradient(135deg, #2B686C 0%, #F38821 100%)` }}
               >
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-300" style={{ background: 'rgba(255,255,255,0.3)' }}></div>
-                <Sparkles className="w-5 h-5 mr-2 animate-pulse" />
-                <span className="relative z-10">Submit Registration</span>
+                {isSubmitting ? (
+                  <div className="flex items-center">
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                    <span>Submitting...</span>
+                  </div>
+                ) : (
+                  <>
+                    <Sparkles className="w-5 h-5 mr-2 animate-pulse" />
+                    <span className="relative z-10">Submit Registration</span>
+                  </>
+                )}
               </Button>
               <Button
                 type="button"
+                disabled={isSubmitting}
                 onClick={() => {
                   setFormData({
                     firstName: '',
@@ -647,7 +661,7 @@ const NewPatientForm = () => {
                   });
                   setErrors({});
                 }}
-                className="px-8 py-4 rounded-xl font-bold text-lg border-2 border-gray-300 text-gray-700 bg-transparent hover:bg-gray-100 transition-all duration-300 hover:border-gray-400 hover:text-gray-900 hover:shadow-lg transform hover:scale-105"
+                className="px-8 py-4 rounded-xl font-bold text-lg border-2 border-gray-300 text-gray-700 bg-transparent hover:bg-gray-100 transition-all duration-300 hover:border-gray-400 hover:text-gray-900 hover:shadow-lg transform hover:scale-105 disabled:opacity-50"
               >
                 Clear Form
               </Button>

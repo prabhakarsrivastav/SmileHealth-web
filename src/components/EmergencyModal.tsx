@@ -83,7 +83,7 @@ const EmergencyModal = () => {
                         <div>
                             <p className="text-[#2B686C] font-semibold text-lg">Call Smile Health Dental</p>
                             <a href="tel:6132250225" className="text-[#F38821] font-bold text-xl hover:underline">
-                                (613) 225-0225
+                                613-225-0225
                             </a>
                         </div>
                     </div>

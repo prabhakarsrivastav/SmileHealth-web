@@ -38,7 +38,8 @@ const Footer = () => {
               <li><a href="/" className="text-gray-400 hover:text-[#d89a79] transition-colors">Home</a></li>
               <li><a href="/blog" className="text-gray-400 hover:text-[#d89a79] transition-colors">Blog</a></li>
               <li><a href="/contact" className="text-gray-400 hover:text-[#d89a79] transition-colors">Contact</a></li>
-              {/* <li><a href="/cdcp" className="text-gray-400 hover:text-[#d89a79] transition-colors">CDCP</a></li> */}
+              <li><a href="/cdcp" className="text-gray-400 hover:text-[#d89a79] transition-colors">CDCP</a></li>
+
             </ul>
 
             <h4 className="font-bold text-base mb-3 mt-4" style={{ color: brandOrange }}>Testimonials</h4>
@@ -87,7 +88,7 @@ const Footer = () => {
             <ul className="space-y-2.5 text-sm">
               <li><a href="/new-patient-form" className="text-gray-400 hover:text-[#d89a79] transition-colors">New Patient Form</a></li>
               <li><a href="/insurances-financing" className="text-gray-400 hover:text-[#d89a79] transition-colors">Insurance & Financing</a></li>
-              <li><a href="/cdcp" className="text-gray-400 hover:text-[#d89a79] transition-colors">CDCP</a></li>
+
             </ul>
           </div>
 

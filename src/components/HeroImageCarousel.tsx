@@ -3,7 +3,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import heroFamily1 from "@/assets/hero/asian-family.png";
 import heroSeniors from "@/assets/hero/old-family.png";
 import heroKids from "@/assets/hero/white-family.png";
-import heroFamily2 from "@/assets/hero/punjabi_family.png";
+import heroFamily2 from "@/assets/hero/modern_punjabi_family.png";
 
 const defaultImages = [
     { src: heroFamily1, alt: "Family dental care with multi-generational patients" },

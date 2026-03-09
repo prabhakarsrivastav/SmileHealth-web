@@ -5,9 +5,20 @@ import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { ComponentRenderer } from "@/components/ComponentRenderer";
-import { BACKEND_URL } from "@/lib/utils";
+import { BACKEND_URL, standardizePhoneNumbers } from "@/lib/utils";
 import { Helmet } from "react-helmet";
 import { ServiceSchema } from "@/components/SchemaMarkup";
+import dentalExamsHero from "@/assets/dental_exams_hero.png";
+import dentalFillingsHero from "@/assets/dental_fillings_hero.png";
+import examProcessCorrect from "@/assets/exam_process_correct.png";
+import dentalSealantsHero from "@/assets/dental_sealants_hero.png";
+import emergencyDentistryHero from "@/assets/emergency_dentistry_man_relieved.png";
+import dentalCrownsHero from "@/assets/dental_crowns_hero.png";
+
+
+
+
+
 
 // SEO data mapping for each service
 // SEO data mapping for each service
@@ -124,6 +135,42 @@ const SERVICE_SEO: Record<string, { title: string; description: string; schema?:
     description: 'TMJ consultations in Ottawa help diagnose jaw pain, headaches, and bite issues, guiding personalized treatment for long-term comfort.'
   }
 };
+
+// Local image overrides for scary or incorrect production images
+const SERVICE_OVERRIDES: Record<string, any> = {
+  'dental-exams-cleanings': {
+    hero: {
+      heroImage: dentalExamsHero
+    },
+    process: {
+      image: examProcessCorrect
+    }
+  },
+  'dental-fillings': {
+    hero: {
+      heroImage: dentalFillingsHero
+    }
+  },
+  'dental-sealants': {
+    hero: {
+      heroImage: dentalSealantsHero
+    }
+  },
+  'emergency-dentistry': {
+    hero: {
+      heroImage: emergencyDentistryHero
+    }
+  },
+  'dental-crowns': {
+    hero: {
+      heroImage: dentalCrownsHero
+    }
+  }
+};
+
+
+
+
 
 // Icon mapping for dynamic icon rendering
 const iconMap: Record<string, any> = {
@@ -570,7 +617,10 @@ const renderCTASection = (serviceData: any, navigate?: any) => {
         </p>
         {serviceData.cta.showContactInfo && (
           <div className="text-white mb-8 space-y-2">
-            <p className="text-base sm:text-lg flex items-center justify-center gap-2"><Phone className="w-5 h-5" /> {serviceData.cta.phone}</p>
+            <p className="text-base sm:text-lg flex items-center justify-center gap-2">
+              <Phone className="w-5 h-5" /> 
+              <a href="tel:6132250225" className="hover:underline">613-225-0225</a>
+            </p>
             <p className="text-base sm:text-lg flex items-center justify-center gap-2"><Target className="w-5 h-5" /> {serviceData.cta.address}</p>
           </div>
         )}
@@ -717,11 +767,27 @@ export function StaticServiceRenderer({ serviceKey }: StaticServiceRendererProps
     fetch(`${BACKEND_URL}/api/static-services/${serviceKey}`)
       .then(res => res.json())
       .then(data => {
-        if (data.success) setServiceData(data.data);
+        if (data.success) {
+          let updatedData = standardizePhoneNumbers(data.data);
+          
+          // Apply local overrides if they exist for this service
+          const overrides = SERVICE_OVERRIDES[serviceKey];
+          if (overrides) {
+            if (overrides.hero && updatedData.hero) {
+              updatedData.hero = { ...updatedData.hero, ...overrides.hero };
+            }
+            if (overrides.process && updatedData.process) {
+              updatedData.process = { ...updatedData.process, ...overrides.process };
+            }
+          }
+          
+          setServiceData(updatedData);
+        }
         setLoading(false);
       })
       .catch(() => setLoading(false));
   }, [serviceKey]);
+
 
   if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   if (!serviceData) return <div className="min-h-screen flex items-center justify-center">Service not found</div>;

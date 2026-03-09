@@ -269,7 +269,7 @@ const TMJConsultPage = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <div className="flex items-center gap-2 text-white mb-4">
               <Phone className="w-5 h-5" />
-              <span className="font-semibold">437-913-9288</span>
+              <span className="font-semibold">613-225-0225</span>
             </div>
             <div className="flex items-center gap-2 text-white mb-4">
               <MapPin className="w-5 h-5" />

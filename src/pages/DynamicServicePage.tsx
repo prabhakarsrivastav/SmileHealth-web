@@ -6,6 +6,7 @@ import { Helmet } from 'react-helmet';
 import { ComponentRenderer } from '../components/ComponentRenderer';
 import { api } from '@/lib/api';
 import { styleToCSS } from '@/lib/componentStyles';
+import { standardizePhoneNumbers } from '@/lib/utils';
 
 interface ContentBlock {
     id: string;
@@ -50,7 +51,7 @@ const DynamicServicePage = () => {
                 }
 
                 // Page loaded successfully
-                setPage(data as any);
+                setPage(standardizePhoneNumbers(data) as any);
             } catch (error) {
                 console.error('Error fetching service page:', error);
                 navigate('/404');

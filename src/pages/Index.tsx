@@ -31,6 +31,7 @@ const Index = () => {
       <main>
         <HeroSection />
         <MeetDentistSection />
+        <EmergencySection />
         <GoogleReviewsSection />
         {/* <TestimonialsSection /> */}
         <AboutSection />
@@ -41,7 +42,6 @@ const Index = () => {
         {/* <TechnologySection /> */}
         <GallerySection />
         <InsuranceSection />
-        <EmergencySection />
         <CTASection />
       </main>
       <Footer />

@@ -15,7 +15,7 @@ const BUSINESS_INFO = {
         'https://www.smilehealth.ca/clinic-image.webp', // Placeholder, update if real images available
         'https://www.smilehealth.ca/clinic-image-2.webp'
     ],
-    telephone: '+1-613-225-0225',
+    telephone: '613-225-0225',
     email: 'smilehealthdental@gmail.com',
     address: {
         streetAddress: '888 Meadowlands Drive',

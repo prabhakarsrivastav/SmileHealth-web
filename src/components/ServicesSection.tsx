@@ -4,7 +4,7 @@ import { ChevronDown, X, Calendar } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useNavigationWithLoading } from "@/hooks/useNavigationWithLoading";
 import { BACKEND_URL } from "@/lib/utils";
-import dentalCleaning from "@/assets/dental-cleaning.webp";
+import dentalCleaning from "@/assets/general_dentistry_smiling.png";
 import perfectSmile from "@/assets/perfect-smile.webp";
 import restorativeDentistry from "@/assets/invisalign-treatment.webp";
 

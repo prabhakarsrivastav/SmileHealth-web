@@ -141,7 +141,7 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <h3 className="font-bold text-lg mb-3 text-foreground">Phone</h3>
-                    <a href="tel:+16132250225" className="text-lg font-semibold" style={{ color: lightBlue }}>
+                    <a href="tel:6132250225" className="text-lg font-semibold" style={{ color: lightBlue }}>
                       613-225-0225
                     </a>
                     <p className="text-sm text-muted-foreground mt-2">

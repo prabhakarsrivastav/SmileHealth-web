@@ -231,10 +231,10 @@ const FAQPage = () => {
                         <Button
                             className="h-14 px-10 rounded-xl font-bold text-lg bg-white hover:bg-gray-100 shadow-2xl transition-all hover:scale-105"
                             style={{ color: '#2B686C' }}
-                            onClick={() => window.location.href = 'tel:437-913-9288'}
+                            onClick={() => window.location.href = 'tel:6132250225'}
                         >
                             <Phone className="w-5 h-5 mr-2" />
-                            437-913-9288
+                            613-225-0225
                         </Button>
                     </div>
                 </div>

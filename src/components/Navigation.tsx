@@ -232,6 +232,8 @@ const Navigation = () => {
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
+              <NavLink href="/cdcp">CDCP</NavLink>
+
 
               <div
                 ref={servicesRef}
@@ -399,9 +401,7 @@ const Navigation = () => {
                       <DropdownMenuItem asChild>
                         <DropdownNavLink href="/insurances-financing" label="Insurances & Financing" />
                       </DropdownMenuItem>
-                      <DropdownMenuItem asChild>
-                        <DropdownNavLink href="/cdcp" label="CDCP" />
-                      </DropdownMenuItem>
+
                       <DropdownMenuItem asChild>
                         <DropdownNavLink href="/faq" label="FAQ" />
                       </DropdownMenuItem>
@@ -597,6 +597,22 @@ const Navigation = () => {
                 </div>
               </div>
             </div>
+            
+            {/* CDCP Mobile Link */}
+            <div className="space-y-1">
+              <button
+                onClick={() => { navigate('/cdcp'); setOpen(false); }}
+                className="flex items-center justify-between w-full p-3 rounded-xl transition-all duration-300 hover:bg-white/5"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-full bg-white/10 text-white/80">
+                    <FileText className="w-5 h-5" />
+                  </div>
+                  <span className="text-lg font-semibold text-white tracking-wide">CDCP</span>
+                </div>
+              </button>
+            </div>
+
 
             {/* Services Dropdown */}
             <div className="space-y-1">
@@ -708,7 +724,7 @@ const Navigation = () => {
                 <div className="ml-4 mt-1 pl-4 space-y-1 border-l-2 border-white/20">
                   <button onClick={() => { navigate('/new-patient-form'); setOpen(false); }} className="block w-full text-left py-2 text-base text-white/90 hover:text-white hover:translate-x-1 transition-all">New Patient Form</button>
                   <button onClick={() => { navigate('/insurances-financing'); setOpen(false); }} className="block w-full text-left py-2 text-base text-white/90 hover:text-white hover:translate-x-1 transition-all">Insurances & Financing</button>
-                  <button onClick={() => { navigate('/cdcp'); setOpen(false); }} className="block w-full text-left py-2 text-base text-white/90 hover:text-white hover:translate-x-1 transition-all">CDCP</button>
+
                   <button onClick={() => { navigate('/faq'); setOpen(false); }} className="block w-full text-left py-2 text-base text-white/90 hover:text-white hover:translate-x-1 transition-all">FAQ</button>
                 </div>
               </div>

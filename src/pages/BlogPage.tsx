@@ -1,6 +1,9 @@
 import { Calendar, User, ArrowRight, Search, Tag } from "lucide-react";
 import heroImg from '@/assets/blog-hero-bg.webp';
+import blogEmergencyImg from '@/assets/blog_emergency_care.png';
+import blogTeethWhiteningImg from '@/assets/blog_teeth_whitening.png';
 import { useState, useEffect } from "react";
+
 import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -15,8 +18,15 @@ const BlogPage = () => {
   const [blogs, setBlogs] = useState([]);
   const brandBlue = '#2B686C';
   const brandOrange = '#F38821';
+  
+  // Local overrides for blog images
+  const BLOG_IMAGE_OVERRIDES: Record<string, string> = {
+    'Dental Emergency Care: What to Do When You Need Help Fast': blogEmergencyImg,
+    'Teeth Whitening: Transform Your Smile in One Visit': blogTeethWhiteningImg
+  };
 
   useEffect(() => {
+
     fetchBlogs();
   }, []);
 
@@ -72,8 +82,9 @@ const BlogPage = () => {
           subtitle: blog.subtitle,
           author: blog.author || "Dr. Avneet Dhaliwal",
           category: blog.category || "General Dentistry",
-          image: heroImage || blog.heroImage || blog.image || heroImg,
+          image: BLOG_IMAGE_OVERRIDES[blog.title] || heroImage || blog.heroImage || blog.image || heroImg,
           readTime: blog.readTime ? `${blog.readTime} min read` : "5 min read",
+
           date: blog.createdAt || blog.date,
           excerpt: blog.excerpt || (contentText ? contentText.substring(0, 150) + "..." : blog.title),
           content: contentText, // Add content field for search

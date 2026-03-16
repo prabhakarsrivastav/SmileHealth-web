@@ -14,6 +14,10 @@ import examProcessCorrect from "@/assets/exam_process_correct.png";
 import dentalSealantsHero from "@/assets/dental_sealants_hero.png";
 import emergencyDentistryHero from "@/assets/emergency_dentistry_man_relieved.png";
 import dentalCrownsHero from "@/assets/dental_crowns_hero.png";
+import nitrousSedationHero from "@/assets/nitrous_sedation_hero.png";
+import kidsDentistryHero from "@/assets/kids_dentistry_hero.png";
+import toothExtractionsHero from "@/assets/tooth_extractions_hero.png";
+import rootCanalHero from "@/assets/root_canal_hero.png";
 
 
 
@@ -164,6 +168,26 @@ const SERVICE_OVERRIDES: Record<string, any> = {
   'dental-crowns': {
     hero: {
       heroImage: dentalCrownsHero
+    }
+  },
+  'nitrous-sedation': {
+    hero: {
+      heroImage: nitrousSedationHero
+    }
+  },
+  'kids-dentistry': {
+    hero: {
+      heroImage: kidsDentistryHero
+    }
+  },
+  'tooth-extractions': {
+    hero: {
+      heroImage: toothExtractionsHero
+    }
+  },
+  'root-canal-therapy': {
+    hero: {
+      heroImage: rootCanalHero
     }
   }
 };

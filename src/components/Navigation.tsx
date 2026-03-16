@@ -293,6 +293,9 @@ const Navigation = () => {
                     .service-category.active {
                       max-height: 500px;
                     }
+                    .service-category-trigger.active svg {
+                      transform: rotate(180deg);
+                    }
                   `}</style>
                     <div className="services-dropdown space-y-1" data-service-group="true">
                       {serviceCategories.map((category, catIndex) => {
@@ -305,27 +308,51 @@ const Navigation = () => {
                           <div key={category._id}>
                             <button
                               onClick={(e) => {
-                                const content = e.currentTarget.nextElementSibling;
+                                const trigger = e.currentTarget;
+                                const content = trigger.nextElementSibling;
                                 const isActive = content?.classList.contains('active');
 
-                                const group = e.currentTarget.closest('[data-service-group="true"]');
+                                const group = trigger.closest('[data-service-group="true"]');
                                 if (group) {
                                   group.querySelectorAll('.service-category').forEach((cat: Element) => {
                                     cat.classList.remove('active');
+                                  });
+                                  group.querySelectorAll('.service-category-trigger').forEach((btn: Element) => {
+                                    btn.classList.remove('active');
                                   });
                                 }
 
                                 if (!isActive) {
                                   content?.classList.add('active');
+                                  trigger.classList.add('active');
                                 }
                               }}
-                              className="w-full text-left px-3 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-between transition-all"
+                              onMouseEnter={(e) => {
+                                e.currentTarget.style.backgroundColor = `${catColor}30`;
+                                const trigger = e.currentTarget;
+                                const content = trigger.nextElementSibling;
+                                const isActive = content?.classList.contains('active');
+
+                                if (!isActive) {
+                                  const group = trigger.closest('[data-service-group="true"]');
+                                  if (group) {
+                                    group.querySelectorAll('.service-category').forEach((cat: Element) => {
+                                      cat.classList.remove('active');
+                                    });
+                                    group.querySelectorAll('.service-category-trigger').forEach((btn: Element) => {
+                                      btn.classList.remove('active');
+                                    });
+                                  }
+                                  content?.classList.add('active');
+                                  trigger.classList.add('active');
+                                }
+                              }}
+                              className="w-full text-left px-3 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-between transition-all service-category-trigger"
                               style={{ backgroundColor: `${catColor}20`, color: catColor }}
-                              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = `${catColor}30`)}
                               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = `${catColor}20`)}
                             >
                               {category.displayName}
-                              <ChevronDown className="w-4 h-4 transition-transform" />
+                              <ChevronDown className="w-4 h-4 transition-transform duration-300" />
                             </button>
                             <div className="service-category ml-2 border-l-2 pl-3 space-y-0.5" style={{ borderColor: `${catColor}50` }}>
                               {categoryServices.map((service) => (

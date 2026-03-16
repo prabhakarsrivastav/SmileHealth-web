@@ -68,10 +68,21 @@ const HeroSection = () => {
         <div className="grid lg:grid-cols-[42%_58%] gap-8 lg:gap-12 items-center">
           {/* Left Content */}
           <div className="space-y-6 sm:space-y-8 animate-fade-in relative z-10 pl-2 lg:pl-0 order-2 lg:order-1">
-            <div className="inline-block">
-              <span className="text-white font-bold text-xs sm:text-sm tracking-widest uppercase px-4 py-2 rounded-full shadow-md" style={{ backgroundColor: '#F38821' }}>
-                Trusted Family Dental Care
-              </span>
+            <div className="flex flex-col space-y-4">
+              <div className="inline-block">
+                <span className="text-white font-bold text-xs sm:text-sm tracking-widest uppercase px-4 py-2 rounded-full shadow-md" style={{ backgroundColor: '#F38821' }}>
+                  Trusted Family Dental Care
+                </span>
+              </div>
+              
+              <div className="bg-white/60 backdrop-blur-md border border-[#2B686C]/20 p-4 md:p-6 rounded-2xl max-w-md shadow-sm animate-fade-in">
+                <h3 className="text-[#2B686C] font-extrabold text-sm md:text-lg lg:text-xl uppercase leading-tight tracking-wide">
+                  WE ACCEPT CANADIAN DENTAL CARE PLAN (CDCP)
+                </h3>
+                <p className="text-[#F38821] text-xs md:text-sm lg:text-base font-bold mt-1">
+                  Call Us today for more details!
+                </p>
+              </div>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-foreground leading-tight tracking-tight">
               Creating <span className="font-bold" style={{ color: '#F38821' }}>Beautiful Smiles</span> That Last a Lifetime

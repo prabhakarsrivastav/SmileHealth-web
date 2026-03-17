@@ -60,7 +60,13 @@ export default defineConfig(({ mode }) => ({
         chunkFileNames: 'assets/chunk-[hash].js',
         entryFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash][extname]',
-        // Let Rollup automatically split chunks - prevents import order issues
+        // Manual chunks to split large bundles for mobile performance
+        manualChunks: {
+          react: ['react', 'react-dom'],
+          router: ['react-router-dom'],
+          ui: ['@radix-ui/react-dialog', '@radix-ui/react-primitive', '@radix-ui/react-slot'],
+          utils: ['clsx', 'tailwind-merge'],
+        },
       },
     },
     // More aggressive optimization

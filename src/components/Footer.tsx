@@ -14,7 +14,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
           {/* Logo Column */}
           <div>
-            <img src={logo} alt="Smile Health Dental" width={200} height={60} className="h-16 w-auto mb-4" />
+            <img src={logo} alt="Smile Health Dental" width={200} height={60} className="h-16 w-auto mb-4" loading="eager" />
             <div>
               <h4 className="font-bold text-base mb-3" style={{ color: brandOrange }}>Location</h4>
               <div className="rounded-lg overflow-hidden border-2 h-32 mb-3" style={{ borderColor: `${brandBlue}40` }}>

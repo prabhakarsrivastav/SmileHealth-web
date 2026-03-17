@@ -165,6 +165,7 @@ const Navigation = () => {
                   width={86}
                   height={64}
                   className="h-16 w-auto transition-transform duration-300 group-hover:scale-105"
+                  loading="eager"
                 />
                 <div
                   className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"
@@ -577,6 +578,7 @@ const Navigation = () => {
                 width={65}
                 height={48}
                 className="h-12 w-auto brightness-0 invert"
+                loading="eager"
               />
             </button>
             <button

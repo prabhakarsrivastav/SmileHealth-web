@@ -1,0 +1,1 @@
+import{j as o}from"./chunk-BlsrRqbQ.js";import{S as s}from"./chunk-DtfdYuTy.js";import"./chunk-Cy0dJxgz.js";import"./index-BRWwMnaw.js";import"./chunk-CxYtwllj.js";import"./chunk-M531nD_4.js";const t=()=>o.jsx(s,{serviceKey:"tooth-extractions"});export{t as default};

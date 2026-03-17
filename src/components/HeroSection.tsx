@@ -13,10 +13,6 @@ const TextCarousel = () => {
       subtext: "WITH 200+ GOOGLE REVIEWS"
     },
     {
-      text: "WE ACCEPT CANADIAN DENTAL CARE PLAN (CDCP)",
-      subtext: "Call Us today for more details!"
-    },
-    {
       text: "YOUR SMILE, OUR PRIORITY",
       subtext: "Now Accepting New Patients, Emergency Visits, and a Range of Insurance Plans for Hassle-Free Care"
     },
@@ -62,7 +58,7 @@ const TextCarousel = () => {
 const HeroSection = () => {
   const navigate = useNavigationWithLoading();
   return (
-    <section id="home" className="relative py-12 sm:py-14 lg:py-16 overflow-hidden" style={{ background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0.98) 50%, rgba(240, 249, 255, 0.2) 100%)' }}>
+    <section id="home" className="relative pt-32 pb-12 sm:pt-36 sm:pb-14 lg:pt-40 lg:pb-16 overflow-hidden" style={{ background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0.98) 50%, rgba(240, 249, 255, 0.2) 100%)' }}>
       <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'linear-gradient(135deg, rgba(39, 168, 224, 0.1) 0%, rgba(243, 136, 33, 0.1) 100%)' }}></div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl">
         <div className="grid lg:grid-cols-[42%_58%] gap-8 lg:gap-12 items-center">
@@ -73,15 +69,6 @@ const HeroSection = () => {
                 <span className="text-white font-bold text-xs sm:text-sm tracking-widest uppercase px-4 py-2 rounded-full shadow-md" style={{ backgroundColor: '#F38821' }}>
                   Trusted Family Dental Care
                 </span>
-              </div>
-              
-              <div className="bg-white/60 backdrop-blur-md border border-[#2B686C]/20 p-4 md:p-6 rounded-2xl max-w-md shadow-sm animate-fade-in">
-                <h3 className="text-[#2B686C] font-extrabold text-sm md:text-lg lg:text-xl uppercase leading-tight tracking-wide">
-                  WE ACCEPT CANADIAN DENTAL CARE PLAN (CDCP)
-                </h3>
-                <p className="text-[#F38821] text-xs md:text-sm lg:text-base font-bold mt-1">
-                  Call Us today for more details!
-                </p>
               </div>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-foreground leading-tight tracking-tight">

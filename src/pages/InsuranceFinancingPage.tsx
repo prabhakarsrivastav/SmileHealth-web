@@ -46,22 +46,14 @@ const InsuranceFinancingPage = () => {
                             </h1>
 
                             <p className="text-lg text-gray-600 leading-relaxed max-w-lg">
-                                We believe everyone deserves quality dental care. We work with most insurance providers and offer flexible financing options.
+                                We believe everyone deserves quality dental care. We work with most insurance providers to help you access the treatments you need.
                             </p>
 
                             {/* Quick Stats */}
-                            <div className="grid grid-cols-3 gap-3 pt-2">
+                            <div className="grid grid-cols-1 gap-3 pt-2">
                                 <div className="bg-white/80 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-white/50 text-center hover:-translate-y-1 transition-transform">
                                     <div className="text-2xl font-black" style={{ color: brandBlue }}>100+</div>
-                                    <p className="text-xs text-gray-500 font-medium">Insurance Plans</p>
-                                </div>
-                                <div className="bg-white/80 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-white/50 text-center hover:-translate-y-1 transition-transform">
-                                    <div className="text-2xl font-black" style={{ color: brandOrange }}>0%</div>
-                                    <p className="text-xs text-gray-500 font-medium">Interest Options</p>
-                                </div>
-                                <div className="bg-white/80 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-white/50 text-center hover:-translate-y-1 transition-transform">
-                                    <div className="text-2xl font-black" style={{ color: brandBlue }}>Easy</div>
-                                    <p className="text-xs text-gray-500 font-medium">Apply Online</p>
+                                    <p className="text-xs text-gray-500 font-medium">Insurance Plans Accepted</p>
                                 </div>
                             </div>
 
@@ -167,55 +159,6 @@ const InsuranceFinancingPage = () => {
                 </div>
             </section>
 
-            {/* Financing Options */}
-            <section className="py-6 px-6 bg-white">
-                <div className="container mx-auto">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
-                        <div className="space-y-6">
-                            <div>
-                                <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full mb-4" style={{ backgroundColor: `${brandOrange}15` }}>
-                                    <DollarSign className="w-4 h-4" style={{ color: brandOrange }} />
-                                    <span className="text-sm font-bold" style={{ color: brandOrange }}>FINANCING</span>
-                                </div>
-                                <h2 className="text-4xl font-black text-gray-900 mb-4">Flexible Payment Plans</h2>
-                                <p className="text-lg text-gray-600 leading-relaxed">
-                                    Don't let finances stand between you and a healthy smile. We offer flexible financing options to fit your budget.
-                                </p>
-                            </div>
-
-                            <div className="space-y-3">
-                                {[
-                                    { title: "0% Interest Options", desc: "Interest-free payment plans available", color: brandOrange },
-                                    { title: "Easy Application", desc: "Quick approval process, often same-day", color: brandBlue },
-                                    { title: "Low Monthly Payments", desc: "Spread costs over convenient monthly payments", color: brandOrange },
-                                    { title: "No Hidden Fees", desc: "Transparent pricing with no surprises", color: brandBlue }
-                                ].map((item, idx) => (
-                                    <div key={idx} className="flex gap-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors group">
-                                        <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform" style={{ backgroundColor: item.color }}>
-                                            <CheckCircle className="w-5 h-5 text-white" />
-                                        </div>
-                                        <div>
-                                            <h4 className="font-bold text-gray-900 mb-1">{item.title}</h4>
-                                            <p className="text-sm text-gray-600">{item.desc}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="relative group">
-                            <div className="absolute inset-0 rounded-3xl blur-2xl opacity-30" style={{ background: `linear-gradient(135deg, ${brandOrange} 0%, ${brandBlue} 100%)` }}></div>
-                            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
-                                <img
-                                    src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=450&fit=crop"
-                                    alt="Flexible Financing"
-                                    className="w-full h-[400px] object-cover transform group-hover:scale-105 transition-transform duration-700"
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
 
             {/* CTA Section */}
             <section className="py-6 px-6 relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${brandOrange} 0%, #a67559 50%, ${brandBlue} 100%)` }}>
@@ -225,7 +168,7 @@ const InsuranceFinancingPage = () => {
                 <div className="container mx-auto text-center relative z-10">
                     <h2 className="text-4xl lg:text-5xl font-black text-white mb-4">Questions About Coverage?</h2>
                     <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-                        Contact us to verify your insurance benefits or learn about our financing options
+                        Contact us to verify your insurance benefits and learn how we can help you
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                         <Button

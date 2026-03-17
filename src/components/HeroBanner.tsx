@@ -17,12 +17,6 @@ const slides = [
         imageAlt: "Happy patient with perfect smile"
     },
     {
-        text: "WE ACCEPT CANADIAN DENTAL CARE PLAN (CDCP)",
-        subtext: "Call Us today for more details!",
-        image: clinicReception,
-        imageAlt: "Our welcoming clinic reception"
-    },
-    {
         text: "YOUR SMILE, OUR PRIORITY",
         subtext: "Now Accepting New Patients, Emergency Visits, and a Range of Insurance Plans for Hassle-Free Care",
         image: heroImage,

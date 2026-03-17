@@ -150,6 +150,10 @@ const Navigation = () => {
         }`}
         style={{ borderColor: scrolled ? 'rgba(39, 168, 224, 0.2)' : 'transparent' }}
       >
+        {/* CDCP Announcement Strip */}
+        <div className="w-full bg-[#2B686C] text-white py-1.5 px-4 text-center text-[10px] sm:text-xs md:text-sm font-medium tracking-wide">
+          We Accept Canadian Dental Care Plan (CDCP)
+        </div>
         <div className="container mx-auto px-6">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}

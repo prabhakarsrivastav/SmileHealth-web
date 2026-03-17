@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import clinicReception from "@/assets/clinic-reception.webp";
-import dentalCleaning from "@/assets/dental-cleaning.webp";
+import dentalConsultation from "@/assets/dental-consultation.png";
 import pediatricDentistry from "@/assets/pediatric-dentistry.webp";
 import invisalignTreatment from "@/assets/invisalign-treatment.webp";
 
@@ -12,8 +12,8 @@ const gallery = [
     category: "Facility",
   },
   {
-    image: dentalCleaning,
-    title: "Professional Cleaning",
+    image: dentalConsultation,
+    title: "Friendly Consultation",
     category: "Services",
   },
   {

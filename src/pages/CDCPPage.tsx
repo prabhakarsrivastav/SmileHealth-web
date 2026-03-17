@@ -85,7 +85,7 @@ const CDCPPage = () => {
       <Navigation />
 
       {/* --- HERO: mirror of Insurance/Financing page style --- */}
-      <section className="relative lg:py-48 overflow-hidden z-10">
+      <section className="relative pt-32 pb-16 lg:py-48 overflow-hidden z-10">
         <div className="absolute inset-0 z-0">
           <img
             src={heroImg}

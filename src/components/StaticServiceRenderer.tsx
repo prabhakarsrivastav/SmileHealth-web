@@ -18,6 +18,7 @@ import nitrousSedationHero from "@/assets/nitrous_sedation_hero.png";
 import kidsDentistryHero from "@/assets/kids_dentistry_hero.png";
 import toothExtractionsHero from "@/assets/tooth_extractions_hero.png";
 import rootCanalHero from "@/assets/root_canal_hero.png";
+import clearAlignersHeroClean from "@/assets/clear-aligners-hero-clean.png";
 
 
 
@@ -188,6 +189,12 @@ const SERVICE_OVERRIDES: Record<string, any> = {
   'root-canal-therapy': {
     hero: {
       heroImage: rootCanalHero
+    }
+  },
+  'clear-aligners': {
+    hero: {
+      title: 'Straumann Clear Correct',
+      heroImage: clearAlignersHeroClean
     }
   }
 };

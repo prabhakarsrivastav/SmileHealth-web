@@ -83,8 +83,8 @@ const DynamicServicePage = () => {
             </Helmet>
 
             <Navbar />
-
-            <main className="pt-24 pb-16">
+            
+            <main className="pt-32 pb-16">
                 {/* Content Section - render exactly like admin preview */}
                 <div className="bg-background" style={styleToCSS(page.pageStyle || {})}>
                     {page.content && page.content.length > 0 ? (

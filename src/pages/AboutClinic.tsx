@@ -19,7 +19,7 @@ const AboutClinic = () => {
       <Navigation />
 
       {/* Hero Section - Premium Design */}
-      <section className="pt-24 pb-16 px-6 relative overflow-hidden" style={{ background: `linear-gradient(180deg, white 0%, rgba(43, 104, 108, 0.05) 30%, rgba(205, 146, 115, 0.08) 70%, white 100%)` }}>
+      <section className="pt-32 pb-16 px-6 relative overflow-hidden" style={{ background: `linear-gradient(180deg, white 0%, rgba(43, 104, 108, 0.05) 30%, rgba(205, 146, 115, 0.08) 70%, white 100%)` }}>
         {/* Animated Background Elements */}
         <div className="absolute inset-0 overflow-hidden">
           {/* Floating geometric shapes */}

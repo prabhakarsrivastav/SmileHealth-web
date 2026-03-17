@@ -9,10 +9,6 @@ export const TextCarousel = () => {
             subtext: "WITH 200+ GOOGLE REVIEWS"
         },
         {
-            text: "WE ACCEPT CANADIAN DENTAL CARE PLAN (CDCP)",
-            subtext: "Call Us today for more details!"
-        },
-        {
             text: "YOUR SMILE, OUR PRIORITY",
             subtext: "Now Accepting New Patients, Emergency Visits, and a Range of Insurance Plans for Hassle-Free Care"
         },

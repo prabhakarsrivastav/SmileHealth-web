@@ -8,13 +8,29 @@
   <link rel="apple-touch-icon" href="/logo.png" />
   <meta name="author" content="Smile Health Dental" />
   <meta property="og:type" content="website" />
-
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@SmileHealthDental" />
+  
+  <!-- Preconnect to external domains -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  
+  <!-- Optimized Google Fonts with font-display=swap for faster rendering -->
   <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  </noscript>
+  
+  <!-- Defer Google Analytics to improve LCP -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'AW-17952911130');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17952911130"></script>
 
   <style>
     * {
@@ -207,13 +223,15 @@
       }
     }
   </style>
-  <script type="module" crossorigin src="/assets/index-Cm2ePOvl.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/vendor-react-CHTtJ3R8.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-ui-CJsnNj6O.js">
-  <link rel="modulepreload" crossorigin href="/assets/ui-components-Clss0l6B.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-query-BAZnAx_z.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-carousel-CsUr9DZc.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-B8RNqLyD.css">
+  <script type="module" crossorigin src="/assets/index-B2DDEVHR.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor-other-DsKXwuaF.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-ui-1jqlrV-B.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-carousel-B8ffWQHD.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-react-caAXA4be.js">
+  <link rel="modulepreload" crossorigin href="/assets/components-sections-DGzeFpwE.js">
+  <link rel="modulepreload" crossorigin href="/assets/ui-components-D-2UpUt0.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-animation-c2eecurM.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-BtZ_MQd4.css">
 </head>
 
 <body>
@@ -239,7 +257,7 @@
 
   <!-- WEBSITE ROOT -->
   <div id="root"></div>
-
+
   <script>
     const MIN_LOADING_TIME = 2500;
     const MAX_LOADING_TIME = 12000;

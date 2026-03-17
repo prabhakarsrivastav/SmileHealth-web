@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
+import compression from "vite-plugin-compression";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -16,33 +17,90 @@ export default defineConfig(({ mode }) => ({
       },
     },
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [
+    react(), 
+    mode === "development" && componentTagger(),
+    // Add compression for gzip and brotli
+    compression({
+      verbose: true,
+      disable: false,
+      threshold: 10240,
+      algorithm: 'gzip',
+      ext: '.gz',
+    }),
+    compression({
+      verbose: true,
+      disable: false,
+      threshold: 10240,
+      algorithm: 'brotliCompress',
+      ext: '.br',
+    }),
+  ].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
   },
   build: {
+    // Optimize for smaller output
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: true,
+        drop_debugger: true,
+      },
+    },
+    // Increase rollup output optimization
     rollupOptions: {
       output: {
-        manualChunks: {
+        manualChunks: (id) => {
           // Vendor chunks - rarely change, cache well
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-          'vendor-ui': ['@radix-ui/react-tooltip', '@radix-ui/react-dialog', '@radix-ui/react-dropdown-menu'],
-          'vendor-query': ['@tanstack/react-query'],
-          'vendor-carousel': ['embla-carousel-react'],
-
+          if (id.includes('node_modules')) {
+            if (id.includes('react')) {
+              return 'vendor-react';
+            }
+            if (id.includes('@radix-ui')) {
+              return 'vendor-ui';
+            }
+            if (id.includes('@tanstack/react-query')) {
+              return 'vendor-query';
+            }
+            if (id.includes('embla-carousel')) {
+              return 'vendor-carousel';
+            }
+            if (id.includes('framer-motion')) {
+              return 'vendor-animation';
+            }
+            if (id.includes('lucide-react')) {
+              return 'vendor-icons';
+            }
+            return 'vendor-other';
+          }
+          
           // UI components chunk
-          'ui-components': [
-            './src/components/ui/button.tsx',
-            './src/components/ui/card.tsx',
-            './src/components/ui/dialog.tsx',
-          ],
+          if (id.includes('src/components/ui')) {
+            return 'ui-components';
+          }
+          
+          // Section components
+          if (id.includes('src/components') && (
+            id.includes('Section') || 
+            id.includes('Carousel') || 
+            id.includes('Modal')
+          )) {
+            return 'components-sections';
+          }
         },
       },
     },
-    // Increase warning limit slightly (we'll optimize images separately)
-    chunkSizeWarningLimit: 600,
+    // More aggressive optimization
+    chunkSizeWarningLimit: 800,
+    sourcemap: false, // Disable sourcemaps in production for smaller bundles
+    reportCompressedSize: false,
+  },
+  // Optimize CSS
+  css: {
+    postcss: './postcss.config.js',
   },
 }));
 

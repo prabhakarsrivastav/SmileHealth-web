@@ -12,10 +12,10 @@ const EmergencyModal = () => {
         const hasSeenModal = sessionStorage.getItem('hasSeenEmergencyModal');
 
         if (!hasSeenModal) {
-            // Show modal after 4 seconds (delay to avoid CLS)
+            // Show modal after 6 seconds (delay to avoid CLS)
             const timer = setTimeout(() => {
                 setIsOpen(true);
-            }, 4000);
+            }, 6000);
 
             return () => clearTimeout(timer);
         }

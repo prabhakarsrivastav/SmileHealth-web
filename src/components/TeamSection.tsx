@@ -22,7 +22,13 @@ const TeamSection = () => {
           {team.map((member, index) => (
             <div key={index} className="group">
               <div className="relative overflow-hidden rounded-2xl mb-6 shadow-xl">
-                <img src={member.image} alt={member.name} className="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300" />
+                <img 
+                  src={member.image} 
+                  alt={member.name} 
+                  className="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div className="absolute top-4 right-4"><div className="w-12 h-12 rounded-full bg-background/90 backdrop-blur flex items-center justify-center shadow-lg"><Award className="w-6 h-6 text-primary" /></div></div>
               </div>
               <h3 className="text-2xl font-serif font-bold text-foreground">{member.name}</h3>

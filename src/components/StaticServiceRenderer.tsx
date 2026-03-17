@@ -488,7 +488,13 @@ const renderFeaturesSection = (serviceData: any) => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           {serviceData.features.imagePosition === 'left' && serviceData.features.image && (
             <div className="rounded-3xl overflow-hidden shadow-2xl order-2 lg:order-1">
-              <img src={serviceData.features.image} alt={serviceData.features.imageAlt || "Features"} className="w-full h-auto object-cover" />
+              <img 
+                src={serviceData.features.image} 
+                alt={serviceData.features.imageAlt || "Features"} 
+                className="w-full h-auto object-cover"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           )}
           <div className="space-y-6 order-1 lg:order-2">
@@ -512,7 +518,13 @@ const renderFeaturesSection = (serviceData: any) => {
           </div>
           {serviceData.features.imagePosition === 'right' && serviceData.features.image && (
             <div className="rounded-3xl overflow-hidden shadow-2xl">
-              <img src={serviceData.features.image} alt={serviceData.features.imageAlt || "Features"} className="w-full h-auto object-cover" />
+              <img 
+                src={serviceData.features.image} 
+                alt={serviceData.features.imageAlt || "Features"} 
+                className="w-full h-auto object-cover"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           )}
         </div>
@@ -535,7 +547,13 @@ const renderWhatToExpectSection = (serviceData: any) => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           {serviceData.whatToExpect.image && (
             <div className="rounded-3xl overflow-hidden shadow-2xl sticky top-24">
-              <img src={serviceData.whatToExpect.image} alt={serviceData.whatToExpect.imageAlt || "What to Expect"} className="w-full h-full object-cover" />
+              <img 
+                src={serviceData.whatToExpect.image} 
+                alt={serviceData.whatToExpect.imageAlt || "What to Expect"} 
+                className="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           )}
           <div className="space-y-4 sm:space-y-6">
@@ -708,7 +726,13 @@ const renderProcessSection = (serviceData: any) => {
                       <p className="text-sm text-gray-600 leading-relaxed">{step.description}</p>
                       {step.image && (
                         <div className="mt-3">
-                          <img src={step.image} alt={step.imageAlt || step.title} className="w-full rounded-xl shadow-sm object-cover" />
+                          <img 
+                            src={step.image} 
+                            alt={step.imageAlt || step.title} 
+                            className="w-full rounded-xl shadow-sm object-cover"
+                            loading="lazy"
+                            decoding="async"
+                          />
                         </div>
                       )}
                     </div>
@@ -717,7 +741,13 @@ const renderProcessSection = (serviceData: any) => {
               })}
             </div>
             <div className="rounded-3xl overflow-hidden shadow-2xl sticky top-24">
-              <img src={serviceData.process.image} alt={serviceData.process.imageAlt || serviceData.process.title} className="w-full h-full object-cover" />
+              <img 
+                src={serviceData.process.image} 
+                alt={serviceData.process.imageAlt || serviceData.process.title} 
+                className="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
         ) : (
@@ -736,7 +766,13 @@ const renderProcessSection = (serviceData: any) => {
                     <p className="text-sm sm:text-base text-gray-600 leading-relaxed">{step.description}</p>
                     {step.image && (
                       <div className="mt-4">
-                        <img src={step.image} alt={step.imageAlt || step.title} className="w-full rounded-xl shadow-sm object-cover" />
+                        <img 
+                          src={step.image} 
+                          alt={step.imageAlt || step.title} 
+                          className="w-full rounded-xl shadow-sm object-cover"
+                          loading="lazy"
+                          decoding="async"
+                        />
                       </div>
                     )}
                   </div>

@@ -73,7 +73,11 @@ export const HeroBanner = ({ customSlides = slides }: HeroBannerProps) => {
                             <img
                                 src={slide.image}
                                 alt={slide.imageAlt}
+                                width={1920}
+                                height={1080}
                                 className="w-full h-full object-cover"
+                                fetchPriority={index === 0 ? "high" : "auto"}
+                                decoding={index === 0 ? "sync" : "async"}
                             />
                         </div>
                     ))}

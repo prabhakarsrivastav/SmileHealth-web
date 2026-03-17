@@ -15,6 +15,8 @@ const EmergencyModal = () => {
             // Show modal after 6 seconds (delay to avoid CLS)
             const timer = setTimeout(() => {
                 setIsOpen(true);
+                // Prevent body scroll when modal opens
+                document.body.style.overflow = 'hidden';
             }, 6000);
 
             return () => clearTimeout(timer);
@@ -23,6 +25,8 @@ const EmergencyModal = () => {
 
     const handleClose = () => {
         setIsOpen(false);
+        // Restore body scroll
+        document.body.style.overflow = 'unset';
         sessionStorage.setItem('hasSeenEmergencyModal', 'true');
     };
 

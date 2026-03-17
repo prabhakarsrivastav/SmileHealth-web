@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import clinicReception from "@/assets/clinic-reception.webp";
-import dentalConsultation from "@/assets/dental-consultation.png";
+import dentalConsultation from "@/assets/dental-consultation.webp";
 import pediatricDentistry from "@/assets/pediatric-dentistry.webp";
 import invisalignTreatment from "@/assets/invisalign-treatment.webp";
 

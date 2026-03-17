@@ -1,7 +1,7 @@
 import { Calendar, User, ArrowRight, Search, Tag } from "lucide-react";
 import heroImg from '@/assets/blog-hero-bg.webp';
-import blogEmergencyImg from '@/assets/blog_emergency_care.png';
-import blogTeethWhiteningImg from '@/assets/blog_teeth_whitening.png';
+import blogEmergencyImg from '@/assets/blog_emergency_care.webp';
+import blogTeethWhiteningImg from '@/assets/blog_teeth_whitening.webp';
 import { useState, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";

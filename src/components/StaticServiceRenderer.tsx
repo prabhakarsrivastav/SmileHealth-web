@@ -8,17 +8,17 @@ import { ComponentRenderer } from "@/components/ComponentRenderer";
 import { BACKEND_URL, standardizePhoneNumbers } from "@/lib/utils";
 import { Helmet } from "react-helmet";
 import { ServiceSchema } from "@/components/SchemaMarkup";
-import dentalExamsHero from "@/assets/dental_exams_hero.png";
-import dentalFillingsHero from "@/assets/dental_fillings_hero.png";
-import examProcessCorrect from "@/assets/exam_process_correct.png";
-import dentalSealantsHero from "@/assets/dental_sealants_hero.png";
-import emergencyDentistryHero from "@/assets/emergency_dentistry_man_relieved.png";
-import dentalCrownsHero from "@/assets/dental_crowns_hero.png";
-import nitrousSedationHero from "@/assets/nitrous_sedation_hero.png";
-import kidsDentistryHero from "@/assets/kids_dentistry_hero.png";
-import toothExtractionsHero from "@/assets/tooth_extractions_hero.png";
-import rootCanalHero from "@/assets/root_canal_hero.png";
-import clearAlignersHeroClean from "@/assets/clear-aligners-hero-clean.png";
+import dentalExamsHero from "@/assets/dental_exams_hero.webp";
+import dentalFillingsHero from "@/assets/dental_fillings_hero.webp";
+import examProcessCorrect from "@/assets/exam_process_correct.webp";
+import dentalSealantsHero from "@/assets/dental_sealants_hero.webp";
+import emergencyDentistryHero from "@/assets/emergency_dentistry_man_relieved.webp";
+import dentalCrownsHero from "@/assets/dental_crowns_hero.webp";
+import nitrousSedationHero from "@/assets/nitrous_sedation_hero.webp";
+import kidsDentistryHero from "@/assets/kids_dentistry_hero.webp";
+import toothExtractionsHero from "@/assets/tooth_extractions_hero.webp";
+import rootCanalHero from "@/assets/root_canal_hero.webp";
+import clearAlignersHeroClean from "@/assets/clear-aligners-hero-clean.webp";
 
 
 

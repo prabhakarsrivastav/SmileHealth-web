@@ -60,44 +60,7 @@ export default defineConfig(({ mode }) => ({
         chunkFileNames: 'assets/chunk-[hash].js',
         entryFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash][extname]',
-        manualChunks: (id) => {
-          // Vendor chunks - rarely change, cache well
-          if (id.includes('node_modules')) {
-            if (id.includes('react')) {
-              return 'vendor-react';
-            }
-            if (id.includes('@radix-ui')) {
-              return 'vendor-ui';
-            }
-            if (id.includes('@tanstack/react-query')) {
-              return 'vendor-query';
-            }
-            if (id.includes('embla-carousel')) {
-              return 'vendor-carousel';
-            }
-            if (id.includes('framer-motion')) {
-              return 'vendor-animation';
-            }
-            if (id.includes('lucide-react')) {
-              return 'vendor-icons';
-            }
-            return 'vendor-other';
-          }
-          
-          // UI components chunk
-          if (id.includes('src/components/ui')) {
-            return 'ui-components';
-          }
-          
-          // Section components
-          if (id.includes('src/components') && (
-            id.includes('Section') || 
-            id.includes('Carousel') || 
-            id.includes('Modal')
-          )) {
-            return 'components-sections';
-          }
-        },
+        // Let Rollup automatically split chunks - prevents import order issues
       },
     },
     // More aggressive optimization

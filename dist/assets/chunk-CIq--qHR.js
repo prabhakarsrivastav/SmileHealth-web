@@ -1,1 +1,0 @@
-import{j as o}from"./chunk-BlsrRqbQ.js";import{S as r}from"./chunk-DtfdYuTy.js";import"./chunk-Cy0dJxgz.js";import"./index-BRWwMnaw.js";import"./chunk-CxYtwllj.js";import"./chunk-M531nD_4.js";const s=()=>o.jsx(r,{serviceKey:"root-canal-therapy"});export{s as default};

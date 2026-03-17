@@ -131,8 +131,39 @@ const ServicesSection = () => {
           ))}
         </div>
 
-        {/* Additional Services from Admin */}
-        {publishedServices && publishedServices.length > 0 && (
+        {/* Additional Services from Admin - Skeleton for CLS Prevention */}
+        {publishedServices === null ? (
+          <div className="mb-16">
+            <div className="text-center mb-8 mx-auto max-w-sm">
+              <div className="h-8 bg-gray-100 rounded-lg w-48 mx-auto mb-3 animate-pulse"></div>
+              <div className="h-4 bg-gray-100 rounded-lg w-64 mx-auto animate-pulse"></div>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[1, 2, 3].map((_, i) => (
+                <div 
+                  key={i} 
+                  className={`overflow-hidden border-0 rounded-2xl shadow-lg h-[340px] bg-white flex flex-col animate-pulse border border-gray-100 ${
+                    i === 1 ? 'hidden md:flex' : i === 2 ? 'hidden lg:flex' : 'flex'
+                  }`}
+                >
+                  <div className="relative h-48 bg-gray-200"></div>
+                  <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="h-6 bg-gray-200 rounded-md w-3/4 mb-3"></div>
+                      <div className="space-y-2">
+                        <div className="h-3 bg-gray-200 rounded-md w-full"></div>
+                        <div className="h-3 bg-gray-200 rounded-md w-5/6"></div>
+                      </div>
+                    </div>
+                    <div className="pt-4 mt-auto">
+                      <div className="h-10 bg-gray-200 rounded-lg w-full"></div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : publishedServices && publishedServices.length > 0 ? (
           <div className="mb-16">
             <div className="text-center mb-8">
               <h3 className="orange-minimalist font-bold text-2xl mb-4">Additional Services</h3>
@@ -181,7 +212,7 @@ const ServicesSection = () => {
               ))}
             </div>
           </div>
-        )}
+        ) : null}
 
         {/* Benefits Section */}
         <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12 mb-12 border-2" style={{ borderColor: `${brandBlue}20` }}>

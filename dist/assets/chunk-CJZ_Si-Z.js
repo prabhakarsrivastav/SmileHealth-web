@@ -1,0 +1,1 @@
+import{j as a}from"./chunk-v7qjFeMq.js";import"./chunk-v_4x0VWe.js";const r=()=>a.jsx("section",{className:"py-20\\",style:{background:"linear-gradient(135deg, rgba(255, 244, 230, 0.4) 0%, rgba(240, 249, 255, 0.5) 100%)"},children:a.jsx(a.Fragment,{})});export{r as default};

@@ -96,12 +96,42 @@ const GoogleReviewsSection = () => {
           </h2>
         </div>
 
-        {/* Loading State */}
+        {/* Loading State - Skeleton Grid for CLS Prevention */}
         {loading ? (
-          <div className="flex justify-center items-center py-20">
-            <div className="relative">
-              <div className="animate-spin rounded-full h-16 w-16 border-4 border-gray-100 border-t-[#2B686C]"></div>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto px-4">
+            {[1, 2, 3].map((_, i) => (
+              <div 
+                key={i} 
+                className={`bg-white rounded-3xl shadow-lg p-8 flex flex-col border border-gray-100 animate-pulse h-[360px] ${
+                  i === 1 ? 'hidden sm:flex' : i === 2 ? 'hidden lg:flex' : 'flex'
+                }`}
+              >
+                <div className="flex justify-between items-center mb-6">
+                  <div className="flex gap-1">
+                    {[1, 2, 3, 4, 5].map((_, j) => (
+                      <div key={j} className="w-4 h-4 bg-gray-200 rounded-full"></div>
+                    ))}
+                  </div>
+                  <div className="w-16 h-3 bg-gray-200 rounded-md"></div>
+                </div>
+                
+                <div className="flex-1 space-y-3 mb-8">
+                  <div className="h-4 bg-gray-200 rounded-md w-11/12"></div>
+                  <div className="h-4 bg-gray-200 rounded-md w-5/6"></div>
+                  <div className="h-4 bg-gray-200 rounded-md w-full"></div>
+                  <div className="h-4 bg-gray-200 rounded-md w-4/5"></div>
+                  <div className="h-4 bg-gray-200 rounded-md w-2/3"></div>
+                </div>
+                
+                <div className="flex items-center gap-4 pt-6 border-t border-gray-50 mt-auto">
+                  <div className="w-14 h-14 rounded-full bg-gray-200 flex-shrink-0"></div>
+                  <div className="space-y-2 flex-1 min-w-0">
+                    <div className="h-4 bg-gray-200 rounded-md w-3/4"></div>
+                    <div className="h-3 bg-gray-200 rounded-md w-1/3"></div>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         ) : (
           <div className="relative">

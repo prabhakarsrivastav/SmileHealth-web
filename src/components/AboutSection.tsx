@@ -44,12 +44,17 @@ const AboutSection = () => {
             </div>
 
             <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-              {/* Left Image */}
+              {/* Left Image - Sized to prevent CLS */}
               <div className="order-2 lg:order-1">
-                <div className="rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl transition-shadow duration-500 border-4 sm:border-8" style={{ borderColor: '#96BBBE' }}>
+                <div 
+                  className="aspect-[4/3] sm:aspect-[3/2] lg:aspect-auto lg:h-[450px] xl:h-[500px] rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl transition-shadow duration-500 border-4 sm:border-8 relative bg-gray-100" 
+                  style={{ borderColor: '#96BBBE' }}
+                >
                   <img
                     src={aboutImage}
                     alt="Professional dentist providing quality care"
+                    width={600}
+                    height={450}
                     className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
                     loading="lazy"
                     decoding="async"

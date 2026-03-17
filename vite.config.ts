@@ -6,6 +6,7 @@ import compression from "vite-plugin-compression";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  base: "/", // Ensure root path is set correctly
   server: {
     host: "::",
     port: 8081,
@@ -46,13 +47,19 @@ export default defineConfig(({ mode }) => ({
     minify: 'terser',
     terserOptions: {
       compress: {
-        drop_console: true,
-        drop_debugger: true,
+        drop_console: mode === "production",
+        drop_debugger: mode === "production",
       },
     },
+    // Target ES 2020 for better browser support
+    target: 'es2020',
     // Increase rollup output optimization
     rollupOptions: {
       output: {
+        // Proper chunk naming for debugging and caching
+        chunkFileNames: 'assets/chunk-[hash].js',
+        entryFileNames: 'assets/[name]-[hash].js',
+        assetFileNames: 'assets/[name]-[hash][extname]',
         manualChunks: (id) => {
           // Vendor chunks - rarely change, cache well
           if (id.includes('node_modules')) {

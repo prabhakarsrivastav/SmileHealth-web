@@ -223,15 +223,15 @@
       }
     }
   </style>
-  <script type="module" crossorigin src="/assets/index-B2DDEVHR.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/vendor-other-DsKXwuaF.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-ui-1jqlrV-B.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-carousel-B8ffWQHD.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-react-caAXA4be.js">
-  <link rel="modulepreload" crossorigin href="/assets/components-sections-DGzeFpwE.js">
-  <link rel="modulepreload" crossorigin href="/assets/ui-components-D-2UpUt0.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-animation-c2eecurM.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-BtZ_MQd4.css">
+  <script type="module" crossorigin src="/assets/index-DfyGId4X.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/chunk-CyHgogW_.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunk-D3hghNPx.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunk-B8ffWQHD.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunk-RfQ726uh.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunk-C63S7Mui.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunk-BcUh0UbD.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunk-BmAAncHf.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-Rp5OmxzT.css">
 </head>
 
 <body>
@@ -257,8 +257,37 @@
 
   <!-- WEBSITE ROOT -->
   <div id="root"></div>
+  
+  <!-- Fallback error message for chunk loading failures -->
+  <div id="chunk-error" style="display:none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: white; z-index: 10000; padding: 20px; text-align: center; justify-content: center; align-items: center; flex-direction: column; font-family: Arial, sans-serif;">
+    <h1 style="color: #333; margin-bottom: 20px;">⚠️ Page Update Required</h1>
+    <p style="color: #666; margin-bottom: 30px; max-width: 500px;">
+      We've updated the website. Please refresh the page to get the latest version.
+    </p>
+    <button onclick="window.location.reload(true)" style="
+      background: #1e5f74;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s;
+    " onmouseover="this.style.background='#164555'" onmouseout="this.style.background='#1e5f74'">
+      Refresh Page
+    </button>
+    <p style="color: #999; margin-top: 30px; font-size: 12px;">
+      If this persists, try clearing your browser cache or use a different browser.
+    </p>
+  </div>
 
   <script>
+    // Show error message and reload on critical failures
+    window.showChunkError = function() {
+      document.getElementById('root').style.display = 'none';
+      document.getElementById('chunk-error').style.display = 'flex';
+    };
+
     const MIN_LOADING_TIME = 2500;
     const MAX_LOADING_TIME = 12000;
     const startTime = Date.now();

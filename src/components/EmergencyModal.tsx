@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Button } from './ui/button';
 import { X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -37,7 +38,10 @@ const EmergencyModal = () => {
 
     if (!isOpen) return null;
 
-    return (
+    const popupRoot = document.getElementById('popup-root');
+    if (!popupRoot) return null;
+
+    return createPortal(
         <div className="fixed inset-0 z-[100] flex items-center justify-center px-4">
             {/* Backdrop */}
             <div
@@ -100,7 +104,8 @@ const EmergencyModal = () => {
                     </Button>
                 </div>
             </div>
-        </div>
+        </div>,
+        popupRoot
     );
 };
 

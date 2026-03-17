@@ -315,89 +315,93 @@ const renderHeroSection = (serviceData: any, serviceKey?: string, navigate?: any
             {/* Conditional rendering for Service Icons */}
             {serviceKey === 'family-dentistry' ? (
               <div className="mb-6">
-                <img src="/images/family-dentistry-icon-v2.png" alt="Family Dentistry" className="w-20 h-20 object-contain" />
+                <img src="/images/family-dentistry-icon-v2.png" alt="Family Dentistry" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'teeth-whitening' ? (
               <div className="mb-6">
-                <img src="/images/teeth-whitening-icon-v2.png" alt="Teeth Whitening" className="w-20 h-20 object-contain" />
+                <img src="/images/teeth-whitening-icon-v2.png" alt="Teeth Whitening" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'dental-implants' ? (
               <div className="mb-6">
-                <img src="/images/dental-implant-icon-v2.png" alt="Dental Implant" className="w-20 h-20 object-contain" />
+                <img src="/images/dental-implant-icon-v2.png" alt="Dental Implant" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'dental-bridges' ? (
               <div className="mb-6">
-                <img src="/images/dental-bridge-icon-v2.png" alt="Dental Bridge" className="w-20 h-20 object-contain" />
+                <img src="/images/dental-bridge-icon-v2.png" alt="Dental Bridge" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'dental-crowns' ? (
               <div className="mb-6">
                 <img
                   src="/images/dental-crowns-icon-v2.png"
                   alt="Dental Crown"
+                  width="96"
+                  height="96"
                   className="w-24 h-24 object-contain"
                   style={{ filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.2)) drop-shadow(0px 0px 2px rgba(43,104,108,0.3))' }}
                 />
               </div>
             ) : serviceKey === 'emergency-dentistry' ? (
               <div className="mb-6">
-                <img src="/images/emergency-dentistry-icon-v3.png" alt="Emergency Dentistry" className="w-20 h-20 object-contain" />
+                <img src="/images/emergency-dentistry-icon-v3.png" alt="Emergency Dentistry" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'dental-exams-cleanings' ? (
               <div className="mb-6">
-                <img src="/images/dental-exams-cleanings-icon-v2.png" alt="Dental Exams & Cleanings" className="w-20 h-20 object-contain" />
+                <img src="/images/dental-exams-cleanings-icon-v2.png" alt="Dental Exams & Cleanings" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'dental-fillings' ? (
               <div className="mb-6">
-                <img src="/images/dental-fillings-icon-v2.png" alt="Dental Fillings" className="w-20 h-20 object-contain" />
+                <img src="/images/dental-fillings-icon-v2.png" alt="Dental Fillings" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'dental-sealants' ? (
               <div className="mb-6">
-                <img src="/images/dental-sealants-icon-v2.png" alt="Dental Sealants" className="w-20 h-20 object-contain" />
+                <img src="/images/dental-sealants-icon-v2.png" alt="Dental Sealants" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'kids-dentistry' ? (
               <div className="mb-6">
-                <img src="/images/kids-dentistry-icon-v2.png" alt="Kids Dentistry" className="w-20 h-20 object-contain" />
+                <img src="/images/kids-dentistry-icon-v2.png" alt="Kids Dentistry" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'night-guards' ? (
               <div className="mb-6">
-                <img src="/images/night-guards-icon-v2.png" alt="Night Guards" className="w-20 h-20 object-contain" />
+                <img src="/images/night-guards-icon-v2.png" alt="Night Guards" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'tooth-extractions' ? (
               <div className="mb-6">
-                <img src="/images/tooth-extractions-icon-v2.png" alt="Tooth Extractions" className="w-20 h-20 object-contain" />
+                <img src="/images/tooth-extractions-icon-v2.png" alt="Tooth Extractions" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'invisalign-clear-aligners' || serviceKey === 'clear-aligners' ? (
               <div className="mb-6">
                 <img
                   src="/images/straumann-clear-icon.png"
                   alt="Clear Aligners"
+                  width="96"
+                  height="96"
                   className="w-24 h-24 object-contain"
                   style={{ filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.2)) drop-shadow(0px 0px 2px rgba(43,104,108,0.3))' }}
                 />
               </div>
             ) : serviceKey === 'dental-bonding' ? (
               <div className="mb-6">
-                <img src="/images/dental-bonding-icon-v2.png" alt="Dental Bonding" className="w-20 h-20 object-contain" />
+                <img src="/images/dental-bonding-icon-v2.png" alt="Dental Bonding" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'dental-veneers' ? (
               <div className="mb-6">
-                <img src="/images/dental-veneers-icon-v2.png" alt="Dental Veneers" className="w-20 h-20 object-contain" />
+                <img src="/images/dental-veneers-icon-v2.png" alt="Dental Veneers" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'partial-dentures' ? (
               <div className="mb-6">
-                <img src="/images/partial-dentures-icon-v2.png" alt="Partial Dentures" className="w-20 h-20 object-contain" />
+                <img src="/images/partial-dentures-icon-v2.png" alt="Partial Dentures" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'root-canal-therapy' ? (
               <div className="mb-6">
-                <img src="/images/root-canal-icon-v2.png" alt="Root Canal Therapy" className="w-20 h-20 object-contain" />
+                <img src="/images/root-canal-icon-v2.png" alt="Root Canal Therapy" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'tmj-consult' ? (
               <div className="mb-6">
-                <img src="/images/tmj-consult-icon.png" alt="TMJ Consult" className="w-20 h-20 object-contain" />
+                <img src="/images/tmj-consult-icon.png" alt="TMJ Consult" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : serviceKey === 'nitrous-sedation' ? (
               <div className="mb-6">
-                <img src="/images/nitrous-sedation-icon-v2.png" alt="Nitrous Sedation" className="w-20 h-20 object-contain" />
+                <img src="/images/nitrous-sedation-icon-v2.png" alt="Nitrous Sedation" width="80" height="80" className="w-20 h-20 object-contain" />
               </div>
             ) : (
               <p className="inline-block px-4 py-2 rounded-full text-sm font-semibold bg-white/80 backdrop-blur-sm shadow-sm" style={{ color: SOOTHING_COLORS.primary }}>{serviceData.hero.category}</p>
@@ -802,7 +806,15 @@ const renderIntroductionSection = (serviceData: any) => {
           </div>
           {serviceData.introduction.image && (
             <div className="rounded-3xl overflow-hidden shadow-2xl">
-              <img src={serviceData.introduction.image} alt={serviceData.introduction.imageAlt || "Introduction"} className="w-full h-auto object-cover" />
+              <img 
+                src={serviceData.introduction.image} 
+                alt={serviceData.introduction.imageAlt || "Introduction"} 
+                width="800"
+                height="600"
+                className="w-full h-auto object-cover"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           )}
         </div>

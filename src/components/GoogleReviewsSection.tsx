@@ -102,7 +102,7 @@ const GoogleReviewsSection = () => {
             {[1, 2, 3].map((_, i) => (
               <div 
                 key={i} 
-                className={`bg-white rounded-3xl shadow-lg p-8 flex flex-col border border-gray-100 animate-pulse h-[360px] ${
+                className={`bg-white rounded-3xl shadow-lg p-8 flex flex-col border border-gray-100 animate-pulse h-[450px] sm:h-[360px] ${
                   i === 1 ? 'hidden sm:flex' : i === 2 ? 'hidden lg:flex' : 'flex'
                 }`}
               >

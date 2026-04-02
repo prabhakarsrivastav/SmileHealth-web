@@ -5,7 +5,16 @@ import emergencyImage from "@/assets/pediatric-dentistry.webp";
 import ThankYouModal from "@/components/ThankYouModal";
 import { BACKEND_URL } from "@/lib/utils";
 
-const EmergencySection = () => {
+const EmergencySection = ({ data }: { data?: any }) => {
+  const brandBlue = 'var(--primary-brand, #2B686C)';
+  const brandOrange = 'var(--secondary-brand, #F38821)';
+
+  const title = data?.title || "Emergency Care Available";
+  const description = data?.description || "Same-day appointments for urgent needs";
+  const phone = data?.phone || "613-225-0225";
+  const buttonText = data?.buttonText || "Request Appointment";
+  const displayImage = data?.image || emergencyImage;
+
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -67,8 +76,6 @@ const EmergencySection = () => {
     }
   };
 
-  const brandBlue = '#2B686C';
-  const brandOrange = '#F38821';
 
   return (
     <>
@@ -95,9 +102,9 @@ const EmergencySection = () => {
                   </div>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-2 text-gray-900">Emergency Care Available</h2>
-                <p className="text-sm sm:text-base text-gray-600 mb-1">Same-day appointments for urgent needs</p>
-                <p className="text-xs text-gray-500 mb-6">Get immediate relief from dental emergencies</p>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-2 text-gray-900">{title}</h2>
+                <p className="text-sm sm:text-base text-gray-600 mb-1">{description}</p>
+                <p className="text-xs text-gray-500 mb-6">Call {phone} for immediate assistance</p>
 
                 {submitted && (
                   <div className="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 flex items-center gap-3">
@@ -205,7 +212,7 @@ const EmergencySection = () => {
                     className="w-full font-bold py-4 rounded-xl text-white hover:opacity-90 transition-all duration-300 text-base uppercase tracking-wide shadow-lg hover:shadow-xl transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
                     style={{ backgroundColor: brandOrange }}
                   >
-                    {isSubmitting ? 'Submitting...' : 'Request Appointment'}
+                    {isSubmitting ? 'Submitting...' : buttonText}
                   </Button>
 
                   <p className="text-xs text-gray-500 text-center">We'll respond within 1 hour during business hours</p>
@@ -215,7 +222,7 @@ const EmergencySection = () => {
               {/* Image Section */}
               <div className="hidden lg:block relative overflow-hidden bg-gradient-to-br from-blue-100 to-cyan-100">
                 <img
-                  src={emergencyImage}
+                  src={displayImage}
                   alt="Emergency dental care"
                   className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
                 />

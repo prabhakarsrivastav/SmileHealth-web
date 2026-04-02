@@ -9,13 +9,12 @@ const ScrollToTop = () => {
     // Scroll to top or to hash when route/hash changes
     useEffect(() => {
         if (hash) {
-            // If there's a hash, scroll to the element after a brief delay to ensure DOM is ready
+            // If there's a hash, scroll to the element
             const id = hash.replace('#', '');
             const element = document.getElementById(id);
             if (element) {
                 element.scrollIntoView({ behavior: 'smooth' });
             } else {
-                // If element not immediate, try again after a short delay
                 const timer = setTimeout(() => {
                     const el = document.getElementById(id);
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -23,10 +22,22 @@ const ScrollToTop = () => {
                 return () => clearTimeout(timer);
             }
         } else {
-            // Only scroll to top if there's no hash in the URL
+            // Only scroll to top if the pathname changed (new page)
+            // This prevents "jumpy" behavior when just interacting with hash links
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
-    }, [pathname, hash]);
+    }, [pathname]); // REMOVED hash from dependency for the main scroll-to-top
+
+    // Handle hash changes separately
+    useEffect(() => {
+        if (hash) {
+            const id = hash.replace('#', '');
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    }, [hash]);
 
     // Show button when scrolled down
     useEffect(() => {

@@ -2,11 +2,15 @@ import { Button } from "@/components/ui/button";
 import { Calendar, Phone, MapPin } from "lucide-react";
 import { useNavigationWithLoading } from "@/hooks/useNavigationWithLoading";
 
-const CTASection = () => {
+const CTASection = ({ data }: { data?: any }) => {
   const navigate = useNavigationWithLoading();
   const deepBlue = '#0d4563';
-  const brandBlue = '#2B686C';
-  const brandOrange = '#F38821';
+  const brandBlue = 'var(--primary-brand, #2B686C)';
+  const brandOrange = 'var(--secondary-brand, #F38821)';
+
+  const title = data?.title || "Ready to Transform Your Smile?";
+  const subtitle = data?.subtitle || "Request an Appointment today and take the first step toward optimal oral health. New patients are always welcome!";
+  const buttonText = data?.buttonText || "Request an Appointment";
 
   return (
     <section className="py-10 sm:py-12 lg:py-14 relative overflow-hidden text-white" style={{ background: `linear-gradient(135deg, ${deepBlue} 0%, #1a4d7a 100%)` }}>
@@ -18,10 +22,10 @@ const CTASection = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-5xl mx-auto text-center">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-4 sm:mb-6 text-white">
-            Ready to Transform Your Smile?
+            {title}
           </h2>
           <p className="text-base sm:text-lg lg:text-xl mb-10 sm:mb-12 text-white/90 max-w-3xl mx-auto">
-            Request an Appointment today and take the first step toward optimal oral health. New patients are always welcome!
+            {subtitle}
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-10 sm:mb-12">
@@ -42,7 +46,7 @@ const CTASection = () => {
               <div className="w-12 h-12 sm:w-14 sm:h-14 mx-auto mb-4 flex items-center justify-center rounded-full hover:scale-110 transition-transform duration-300" style={{ backgroundColor: `${brandOrange}30` }}>
                 <Calendar className="w-6 h-6 sm:w-7 sm:h-7" style={{ color: brandOrange }} />
               </div>
-              <h3 className="font-bold text-base sm:text-lg mb-2 text-white">Request an Appointment</h3>
+              <h3 className="font-bold text-base sm:text-lg mb-2 text-white">{buttonText}</h3>
               <p className="text-sm text-white/80">24/7 Scheduling</p>
             </div>
             <div className="rounded-2xl p-5 sm:p-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105 backdrop-blur-sm sm:col-span-2 lg:col-span-1" style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', border: `2px solid ${brandBlue}40` }}>

@@ -263,28 +263,28 @@ const BlogDetailPage = () => {
                 </span>
               ))}
             </div>
-
-            <p className="text-lg text-gray-700 leading-relaxed">{post.excerpt}</p>
           </header>
 
-          {/* Content Sections */}
-          <div className="space-y-8">
-            {post.sections && post.sections.length > 0 ? (
-              post.sections
+          {/* Main Body Content */}
+          {(post.richTextContent || (!post.sections || post.sections.length === 0)) && (
+            <div className="prose prose-lg sm:prose-xl max-w-none prose-headings:text-gray-900 prose-p:text-gray-700 prose-p:leading-relaxed prose-img:rounded-2xl prose-img:shadow-lg prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:bg-primary/5 prose-blockquote:py-2 prose-blockquote:px-6 prose-blockquote:rounded-r-xl mb-12">
+              {post.richTextContent ? (
+                <div dangerouslySetInnerHTML={{ __html: post.richTextContent }} />
+              ) : post.content ? (
+                <p className="text-lg text-gray-700 leading-relaxed">{post.content}</p>
+              ) : null}
+            </div>
+          )}
+
+          {/* Advanced Modules / Sections */}
+          {post.sections && post.sections.length > 0 && (
+            <div className="space-y-8">
+              {post.sections
                 .filter((section: Section) => section.visible)
                 .sort((a: Section, b: Section) => a.order - b.order)
-                .map(renderSection)
-            ) : (
-              // Fallback for legacy content
-              <div className="prose max-w-none">
-                {post.richTextContent ? (
-                  <div dangerouslySetInnerHTML={{ __html: post.richTextContent }} />
-                ) : (
-                  <p className="text-lg text-gray-700 leading-relaxed">{post.content}</p>
-                )}
-              </div>
-            )}
-          </div>
+                .map(renderSection)}
+            </div>
+          )}
 
           {/* Tags & Share */}
           <div className="mt-12 flex items-center justify-between pt-8 border-t border-gray-200">

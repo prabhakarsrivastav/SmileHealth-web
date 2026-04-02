@@ -10,6 +10,8 @@ All colors MUST be HSL.
   :root {
     --background: 0 0% 100%;
     --foreground: 220 13% 13%;
+    --primary-brand: #2B686C;
+    --secondary-brand: #F38821;
 
     --card: 0 0% 100%;
     --card-foreground: 220 13% 13%;

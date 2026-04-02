@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => ({
     port: 8081,
     proxy: {
       '/api': {
-        target: 'http://localhost:5000',
+        target: 'http://localhost:6002',
         changeOrigin: true,
         secure: false,
       },

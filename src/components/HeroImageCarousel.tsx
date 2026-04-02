@@ -16,7 +16,10 @@ interface HeroImageCarouselProps {
     images?: { src: string; alt: string }[];
 }
 
-export const HeroImageCarousel = ({ images = defaultImages }: HeroImageCarouselProps) => {
+export const HeroImageCarousel = ({ images }: HeroImageCarouselProps) => {
+    // Use CMS images if provided and not empty, otherwise fallback to defaults
+    const displayImages = (images && images.length > 0) ? images : defaultImages;
+    
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 40 });
 
     const scrollNext = useCallback(() => {
@@ -34,11 +37,11 @@ export const HeroImageCarousel = ({ images = defaultImages }: HeroImageCarouselP
     return (
         <div className="absolute inset-0 w-full h-full overflow-hidden" ref={emblaRef}>
             <div className="flex w-full h-full">
-                {images.map((img, index) => (
+                {displayImages.map((img, index) => (
                     <div className="flex-[0_0_100%] min-w-0 relative h-full" key={index}>
                         <img
                             src={img.src}
-                            alt={img.alt}
+                            alt={img.alt || "Dental Clinic"}
                             width={1200}
                             height={800}
                             fetchPriority={index === 0 ? "high" : "auto"}

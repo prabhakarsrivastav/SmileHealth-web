@@ -3,10 +3,15 @@ import { Stethoscope, Smile, Shield, Star } from "lucide-react";
 import doctorImage from "@/assets/doctorimage.webp";
 import { useNavigationWithLoading } from "@/hooks/useNavigationWithLoading";
 
-const MeetDentistSection = () => {
+const MeetDentistSection = ({ data }: { data?: any }) => {
   const navigate = useNavigationWithLoading();
-  const brandBlue = '#2B686C';
-  const brandOrange = '#F38821';
+  const brandBlue = 'var(--primary-brand, #2B686C)';
+  const brandOrange = 'var(--secondary-brand, #F38821)';
+
+  const title = data?.title || "Dr. Avneet Dhaliwal";
+  const subtitle = data?.subtitle || "Meet Our Dentist";
+  const content = data?.content || "Dr. Avneet Dhaliwal is a compassionate, skilled dentist dedicated to enhancing patient comfort and providing comprehensive dental care for families. With advanced training in restorative and cosmetic dentistry, Dr. Avneet focuses on creating natural-looking, long-lasting results that transform smiles and boost confidence.";
+  const image = data?.image || doctorImage;
 
   return (
     <section id="meet-dentist" className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14 bg-white relative overflow-hidden">
@@ -18,10 +23,10 @@ const MeetDentistSection = () => {
         <div className="text-center lg:hidden mb-8">
           <div className="flex items-center justify-center gap-2 mb-3">
             <div className="h-1 w-8 rounded-full" style={{ backgroundColor: brandOrange }}></div>
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: brandOrange }}>Meet Our Dentist</span>
+            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: brandOrange }}>{subtitle}</span>
             <div className="h-1 w-8 rounded-full" style={{ backgroundColor: brandOrange }}></div>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">Dr. Avneet Dhaliwal</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">{title}</h2>
           <p className="text-base sm:text-lg font-semibold" style={{ color: brandBlue }}>DDS | Family & Cosmetic Dentistry</p>
         </div>
 
@@ -33,8 +38,8 @@ const MeetDentistSection = () => {
             <div className="relative max-w-md mx-auto lg:max-w-none">
               <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-shadow duration-500 border-2 sm:border-4" style={{ borderColor: `${brandBlue}20` }}>
                 <img
-                  src={doctorImage}
-                  alt="Dr. Avneet Dhaliwal"
+                  src={image}
+                  alt={title}
                   width={500}
                   height={600}
                   loading="lazy"
@@ -63,15 +68,15 @@ const MeetDentistSection = () => {
             <div className="hidden lg:block space-y-3">
               <div className="flex items-center gap-3">
                 <div className="h-1 w-8 rounded-full" style={{ backgroundColor: brandOrange }}></div>
-                <span className="text-sm font-bold uppercase tracking-widest" style={{ color: brandOrange }}>Meet Our Dentist</span>
+                <span className="text-sm font-bold uppercase tracking-widest" style={{ color: brandOrange }}>{subtitle}</span>
               </div>
-              <h2 className="text-4xl xl:text-5xl font-bold text-gray-900 leading-tight">Dr. Avneet Dhaliwal</h2>
+              <h2 className="text-4xl xl:text-5xl font-bold text-gray-900 leading-tight">{title}</h2>
               <p className="text-xl font-semibold" style={{ color: brandBlue }}>DDS | Family & Cosmetic Dentistry</p>
             </div>
 
             {/* Description */}
             <p className="text-gray-700 text-sm sm:text-base lg:text-lg leading-relaxed">
-              Dr. Avneet Dhaliwal is a compassionate, skilled dentist dedicated to enhancing patient comfort and providing comprehensive dental care for families. With advanced training in restorative and cosmetic dentistry, Dr. Avneet focuses on creating natural-looking, long-lasting results that transform smiles and boost confidence.
+              {content}
             </p>
 
             {/* Three Key Points */}

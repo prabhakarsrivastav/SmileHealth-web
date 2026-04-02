@@ -1,5 +1,9 @@
-import { Zap, Smile, Stethoscope } from "lucide-react";
+import { Zap, Smile, Stethoscope, Clock, Shield, Heart } from "lucide-react";
 import clinicReception from "@/assets/clinic-reception.webp";
+
+const iconMap: Record<string, any> = {
+  Zap, Smile, Stethoscope, Clock, Shield, Heart
+};
 
 const reasons = [
   {
@@ -19,9 +23,25 @@ const reasons = [
   },
 ];
 
-const WhyChooseSection = () => {
-  const brandBlue = '#2B686C';
-  const brandOrange = '#F38821';
+const WhyChooseSection = ({ data }: { data?: any }) => {
+  const brandBlue = 'var(--primary-brand, #2B686C)';
+  const brandOrange = 'var(--secondary-brand, #F38821)';
+
+  const title = data?.title || "The Smile Health Dental Difference";
+  const subtitle = data?.subtitle || "We're not just another dental office. We're a dedicated team that truly cares about your oral health and overall wellbeing.";
+  
+  const displayReasons = data?.items?.map((item: any) => ({
+    ...item,
+    icon: iconMap[item.icon] || Smile
+  })) || reasons;
+
+  const displayImage = data?.image || clinicReception;
+  const satisfaction = data?.satisfactionRate || { value: "98%", label: "Patient Satisfaction Rate" };
+  const stats = data?.stats?.length > 0 ? data.stats : [
+    { value: "30+", label: "Years Serving the Community" },
+    { value: "15,000+", label: "Patients Treated" },
+    { value: "4.9★", label: "Average Rating" }
+  ];
 
   return (
     <section className="py-10 sm:py-12 lg:py-14" style={{ background: 'linear-gradient(135deg, rgba(240, 249, 255, 0.5) 0%, rgba(255, 244, 230, 0.4) 100%)' }}>
@@ -32,16 +52,16 @@ const WhyChooseSection = () => {
               Why Choose Us
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 sm:mb-6">
-              The Smile Health Dental Difference
+              {title}
             </h2>
             <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
-              We're not just another dental office. We're a dedicated team that truly cares about your oral health and overall wellbeing.
+              {subtitle}
             </p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center mb-12 sm:mb-16">
             <div className="space-y-4">
-              {reasons.map((reason, index) => (
+              {displayReasons.map((reason, index) => (
                 <div
                   key={index}
                   className="flex items-start gap-4 p-3 md:p-4 rounded-xl transition-all group hover:shadow-lg"
@@ -68,8 +88,8 @@ const WhyChooseSection = () => {
             <div className="relative">
               <div className="rounded-3xl overflow-hidden shadow-2xl border-4" style={{ borderColor: brandBlue }}>
                 <img
-                  src={clinicReception}
-                  alt="Designed for your comfort at every visit - modern clinic reception area"
+                  src={displayImage}
+                  alt={title}
                   width={600}
                   height={400}
                   loading="lazy"
@@ -77,25 +97,27 @@ const WhyChooseSection = () => {
                 />
               </div>
               <div className="absolute -bottom-6 -right-6 text-white p-6 rounded-2xl shadow-xl max-w-xs" style={{ backgroundImage: `linear-gradient(135deg, ${brandBlue} 0%, #96BBBE 100%)` }}>
-                <div className="text-3xl md:text-4xl font-bold mb-1">98%</div>
-                <p className="text-xs md:text-sm">Patient Satisfaction Rate</p>
+                <div className="text-3xl md:text-4xl font-bold mb-1">{satisfaction.value}</div>
+                <p className="text-xs md:text-sm">{satisfaction.label}</p>
               </div>
             </div>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12 sm:mt-16">
-            <div className="text-white p-6 sm:p-8 rounded-2xl text-center shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105" style={{ backgroundImage: `linear-gradient(135deg, ${brandBlue} 0%, #96BBBE 100%)` }}>
-              <div className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2">30+</div>
-              <div className="text-sm sm:text-base">Years Serving the Community</div>
-            </div>
-            <div className="text-white p-6 sm:p-8 rounded-2xl text-center shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105" style={{ backgroundImage: `linear-gradient(135deg, ${brandOrange} 0%, #D4A68A 100%)` }}>
-              <div className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2">15,000+</div>
-              <div className="text-sm sm:text-base">Patients Treated</div>
-            </div>
-            <div className="text-white p-6 sm:p-8 rounded-2xl text-center shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 sm:col-span-2 lg:col-span-1" style={{ backgroundImage: `linear-gradient(135deg, #2B686C 0%, #96BBBE 100%)` }}>
-              <div className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2">4.9★</div>
-              <div className="text-sm sm:text-base">Average Rating</div>
-            </div>
+            {stats.map((stat: any, idx: number) => (
+              <div
+                key={idx}
+                className={`text-white p-6 sm:p-8 rounded-2xl text-center shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 ${idx === 2 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
+                style={{
+                  backgroundImage: idx === 1
+                    ? `linear-gradient(135deg, ${brandOrange} 0%, #D4A68A 100%)`
+                    : `linear-gradient(135deg, ${brandBlue} 0%, #96BBBE 100%)`
+                }}
+              >
+                <div className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2">{stat.value}</div>
+                <div className="text-sm sm:text-base">{stat.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

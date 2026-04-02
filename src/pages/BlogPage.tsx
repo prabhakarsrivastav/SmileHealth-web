@@ -1,7 +1,5 @@
 import { Calendar, User, ArrowRight, Search, Tag } from "lucide-react";
 import heroImg from '@/assets/blog-hero-bg.webp';
-import blogEmergencyImg from '@/assets/blog_emergency_care.webp';
-import blogTeethWhiteningImg from '@/assets/blog_teeth_whitening.webp';
 import { useState, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -15,15 +13,10 @@ const BlogPage = () => {
   const navigate = useNavigationWithLoading();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [blogs, setBlogs] = useState([]);
+  const [categories, setCategories] = useState(["All"]);
+  const [blogs, setBlogs] = useState<any[]>([]);
   const brandBlue = '#2B686C';
   const brandOrange = '#F38821';
-  
-  // Local overrides for blog images
-  const BLOG_IMAGE_OVERRIDES: Record<string, string> = {
-    'Dental Emergency Care: What to Do When You Need Help Fast': blogEmergencyImg,
-    'Teeth Whitening: Transform Your Smile in One Visit': blogTeethWhiteningImg
-  };
 
   useEffect(() => {
 
@@ -64,9 +57,9 @@ const BlogPage = () => {
               heroImage = imageSection.images[0].url;
             }
           }
-        } else if (blog.richTextContent) {
+          } else if (blog.richTextContent) {
           // Legacy rich text content
-          contentText = blog.richTextContent.replace(/<[^>]*>/g, '');
+          contentText = blog.richTextContent;
         } else if (blog.content && Array.isArray(blog.content)) {
           // Legacy content blocks
           contentText = blog.content
@@ -75,19 +68,23 @@ const BlogPage = () => {
             .join(' ');
         }
 
-        return {
-          id: blog._id,
-          slug: blog.slug || blog._id,
-          title: blog.title,
-          subtitle: blog.subtitle,
-          author: blog.author || "Dr. Avneet Dhaliwal",
-          category: blog.category || "General Dentistry",
-          image: BLOG_IMAGE_OVERRIDES[blog.title] || heroImage || blog.heroImage || blog.image || heroImg,
-          readTime: blog.readTime ? `${blog.readTime} min read` : "5 min read",
+          // Clean all html tags for safe preview
+          const cleanContentText = contentText ? contentText.replace(/<[^>]*>/g, '') : '';
+          const cleanExcerpt = blog.excerpt ? blog.excerpt.replace(/<[^>]*>/g, '') : '';
 
-          date: blog.createdAt || blog.date,
-          excerpt: blog.excerpt || (contentText ? contentText.substring(0, 150) + "..." : blog.title),
-          content: contentText, // Add content field for search
+          return {
+            id: blog._id,
+            slug: blog.slug || blog._id,
+            title: blog.title,
+            subtitle: blog.subtitle,
+            author: blog.author || "Dr. Avneet Dhaliwal",
+            category: blog.category || "General Dentistry",
+            image: heroImage || blog.heroImage || blog.image || heroImg,
+            readTime: blog.readTime ? `${blog.readTime} min read` : "5 min read",
+
+            date: blog.createdAt || blog.date,
+            excerpt: cleanExcerpt || (cleanContentText ? cleanContentText.substring(0, 150) + "..." : blog.title),
+            content: cleanContentText, // Add content field for search
           tags: blog.tags || [],
           published: blog.published,
           featured: blog.featured
@@ -100,14 +97,12 @@ const BlogPage = () => {
 
       // Extract unique categories
       const uniqueCategories = ["All", ...new Set(publishedBlogs.map((blog: any) => blog.category).filter(Boolean))];
-      // Update categories dynamically if needed
+      setCategories(uniqueCategories as string[]);
     } catch (error) {
       console.error('Error fetching blogs:', error);
       setBlogs([]); // Fallback to empty
     }
   };
-
-  const categories = ["All", "General Dentistry", "Cosmetic Dentistry", "Preventive Care", "Patient Care", "Technology"];
 
   const filteredPosts = blogs.filter(post => {
     const matchesCategory = selectedCategory === "All" || post.category === selectedCategory;
@@ -266,7 +261,7 @@ const BlogPage = () => {
                     </h3>
 
                     <p className="text-gray-600 text-base leading-relaxed line-clamp-3">
-                      {post.content.substring(0, 150) + "..."}
+                      {post.excerpt || (post.content && post.content.substring(0, 150) + "...")}
                     </p>
 
                     <div className="flex items-center gap-3 pt-2 border-t border-gray-100">

@@ -20,6 +20,7 @@ const NewPatientForm = lazy(() => import("./pages/NewPatientForm"));
 const ClientTestimonialsPage = lazy(() => import("./pages/ClientTestimonialsPage"));
 const BlogPage = lazy(() => import("./pages/BlogPage"));
 const BlogDetailPage = lazy(() => import("./pages/BlogDetailPage"));
+const BlogPreviewPage = lazy(() => import("./pages/BlogPreviewPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const InsuranceFinancingPage = lazy(() => import("./pages/InsuranceFinancingPage"));
 const CDCPPage = lazy(() => import("./pages/CDCPPage"));
@@ -108,6 +109,7 @@ const AppContent = () => {
           <Route path="/employee-testimonials" element={<EmployeeTestimonialsPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogDetailPage />} />
+          <Route path="/blog/preview/:id" element={<BlogPreviewPage />} />
           <Route path="/faq" element={<FAQPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/services/:slug" element={<DynamicServicePage />} />

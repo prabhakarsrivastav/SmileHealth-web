@@ -54,13 +54,17 @@ const mainServices = [
   }
 ];
 
-const ServicesSection = () => {
+const ServicesSection = ({ data }: { data?: any }) => {
   const navigate = useNavigationWithLoading();
   const [expandedService, setExpandedService] = useState<number | null>(1);
   const [selectedModalService, setSelectedModalService] = useState<number | null>(null);
   const [publishedServices, setPublishedServices] = useState<any[] | null>(null);
   const brandBlue = '#2B686C';
   const brandOrange = '#F38821';
+
+  const title = data?.title || "Complete Dental Care Under One Roof";
+  const subtitle = data?.subtitle || "Our Services";
+  const description = data?.description || "From preventive care to advanced treatments, we offer a full spectrum of dental services designed to meet all your oral health needs.";
 
   useEffect(() => {
     const fetchServices = async () => {
@@ -82,29 +86,31 @@ const ServicesSection = () => {
     <section id="services" className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14 bg-white">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-8 sm:mb-10 max-w-3xl mx-auto">
-          <p className="orange-minimalist font-bold tracking-widest uppercase mb-3 text-xs sm:text-sm">Our Services</p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 text-center" style={{ color: 'rgb(17,24,39)' }}>Complete Dental Care Under One Roof</h2>
-          <p className="text-base sm:text-lg text-gray-600">From preventive care to advanced treatments, we offer a full spectrum of dental services designed to meet all your oral health needs.</p>
+          <p className="orange-minimalist font-bold tracking-widest uppercase mb-3 text-xs sm:text-sm">{subtitle}</p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 text-center" style={{ color: 'rgb(17,24,39)' }}>{title}</h2>
+          <p className="text-base sm:text-lg text-gray-600">{description}</p>
         </div>
 
         {/* Main Services Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-16">
-          {mainServices.map((service) => (
-            <div key={service.id} className="cursor-pointer group">
-              <Card
-                className={`overflow-hidden border-0 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl`}
-              >
-                <div className="relative h-56 overflow-hidden bg-gray-200">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    width={400}
-                    height={224}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-                </div>
+          {mainServices.map((service, index) => {
+            const displayImage = data?.mainServiceImages?.[index] || service.image;
+            return (
+              <div key={service.id} className="cursor-pointer group">
+                <Card
+                  className={`overflow-hidden border-0 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl`}
+                >
+                  <div className="relative h-56 overflow-hidden bg-gray-200">
+                    <img
+                      src={displayImage}
+                      alt={service.title}
+                      width={400}
+                      height={224}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+                  </div>
                 <CardContent className="p-6 space-y-4">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
@@ -128,8 +134,9 @@ const ServicesSection = () => {
                 </CardContent>
               </Card>
             </div>
-          ))}
-        </div>
+          );
+        })}
+      </div>
 
         {/* Additional Services from Admin - Skeleton for CLS Prevention */}
         {publishedServices === null ? (
@@ -271,7 +278,7 @@ const ServicesSection = () => {
                 {/* Modal Header with Image */}
                 <div className="relative h-48 overflow-hidden" style={{ backgroundColor: '#f5f5f5' }}>
                   <img
-                    src={mainServices.find(s => s.id === selectedModalService)?.image}
+                    src={data?.mainServiceImages?.[selectedModalService - 1] || mainServices.find(s => s.id === selectedModalService)?.image}
                     alt="Service"
                     width={600}
                     height={192}
